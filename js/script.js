@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
     initTypingAnimation();
     initScrollReveal();
     initSkillBars();
+    initSkillDeck();
+    initSoftSkillsMarquee();
+    initThemeToggle();
     initProjectFilter();
     initContactForm();
     initBackToTop();
@@ -93,11 +96,8 @@ function initTypingAnimation() {
 
     const words = [
         "Full Stack Developer",
-        "MySQL Enthusiast",
-        "Bootstrap Expert",
-        "Problem Solver",
-        "UI/UX Craftsman",
-        "Python Developer"
+        "Python Developer",
+        "Problem Solver"
     ];
     let wIdx = 0;
     let cIdx = 0;
@@ -133,7 +133,9 @@ function initTypingAnimation() {
    ============================================================ */
 function initScrollReveal() {
     const elements = document.querySelectorAll(".reveal");
-    if (!elements.length) return;
+    const slideEls = document.querySelectorAll(".skill-slide");
+    const softEls = document.querySelectorAll(".reveal-soft");
+    if (!elements.length && !slideEls.length && !softEls.length) return;
 
     const observer = new IntersectionObserver(
         (entries) => {
@@ -153,7 +155,11 @@ function initScrollReveal() {
     );
 
     elements.forEach(el => observer.observe(el));
+    slideEls.forEach(el => observer.observe(el));
+    softEls.forEach(el => observer.observe(el));
 }
+
+
 
 /* ============================================================
    6. Skill Progress Bars (animate on reveal)
@@ -400,3 +406,337 @@ function initSmoothScroll() {
         });
     });
 }
+
+/* ============================================================
+   12. Skill 3D Fan Deck
+   ============================================================ */
+function initSkillDeck() {
+    const deck = document.getElementById("skillDeck");
+    const scene = document.getElementById("skillDeckScene");
+    const dotsEl = document.getElementById("deckDots");
+    const prevBtn = document.getElementById("deckPrev");
+    const nextBtn = document.getElementById("deckNext");
+    if (!deck || !scene) return;
+
+    const cards = Array.from(deck.querySelectorAll(".skill-deck-card"));
+    let active = 0;
+    let revealed = false;
+
+    // ── Position config per offset from active ──
+    const POS = [
+        { tx: 0, tz: 0, ry: 0, scale: 1, opacity: 1, zi: 6 },   // center
+        { tx: 195, tz: -55, ry: -20, scale: 0.88, opacity: 0.82, zi: 5 },  // ±1
+        { tx: 320, tz: -110, ry: -35, scale: 0.76, opacity: 0.6, zi: 4 },  // ±2
+    ];
+
+    function getTransform(offset) {
+        const abs = Math.abs(offset);
+        const sign = offset < 0 ? -1 : (offset > 0 ? 1 : 0);
+        if (abs >= POS.length) {
+            return {
+                transform: `translateX(${sign * 480}px) translateZ(-200px) rotateY(${sign * -48}deg) scale(0.55)`,
+                opacity: 0,
+                zIndex: 0,
+                pointerEvents: "none",
+            };
+        }
+        const p = POS[abs];
+        return {
+            transform: `translateX(${sign * p.tx}px) translateZ(${p.tz}px) rotateY(${sign * p.ry}deg) scale(${p.scale})`,
+            opacity: p.opacity,
+            zIndex: p.zi,
+            pointerEvents: "auto",
+        };
+    }
+
+    function applyPositions(animate) {
+        cards.forEach((card, i) => {
+            if (!animate) card.classList.add("deck-dealing");
+
+            let offset = i - active;
+
+            const half = Math.floor(cards.length / 2);
+
+            if (offset > half) {
+                offset -= cards.length;
+            }
+
+            if (offset < -half) {
+                offset += cards.length;
+            }
+
+            const s = getTransform(offset);
+
+            card.style.transform = s.transform;
+            card.style.opacity = s.opacity;
+            card.style.zIndex = s.zIndex;
+            card.style.pointerEvents = s.pointerEvents;
+            card.classList.toggle("deck-active", i === active);
+            if (!animate) {
+                // force reflow then re-enable transitions
+                void card.offsetWidth;
+                card.classList.remove("deck-dealing");
+            }
+        });
+        if (dotsEl) {
+            dotsEl.querySelectorAll(".deck-dot").forEach((d, i) =>
+                d.classList.toggle("active", i === active)
+            );
+        }
+    }
+
+    function goTo(idx, isManual = true) {
+        active = ((idx % cards.length) + cards.length) % cards.length;
+        applyPositions(true);
+        if (isManual) {
+            resetAutoScroll();
+        }
+    }
+
+    // Build dot buttons
+    if (dotsEl) {
+        cards.forEach((_, i) => {
+            const dot = document.createElement("button");
+            dot.className = "deck-dot" + (i === 0 ? " active" : "");
+            dot.setAttribute("aria-label", `Skill ${i + 1}`);
+            dot.addEventListener("click", () => goTo(i));
+            dotsEl.appendChild(dot);
+        });
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(active - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(active + 1));
+
+    // Click side cards to bring them to center
+    cards.forEach((card, i) => {
+        card.addEventListener("click", () => { if (i !== active) goTo(i); });
+    });
+
+    // ── Autoscroll Implementation ──
+    let autoScrollInterval = null;
+
+    function startAutoScroll() {
+        if (!revealed) return;
+        if (autoScrollInterval) return;
+        autoScrollInterval = setInterval(() => {
+            goTo(active + 1, false);
+        }, 2000);
+    }
+
+    function stopAutoScroll() {
+        if (autoScrollInterval) {
+            clearInterval(autoScrollInterval);
+            autoScrollInterval = null;
+        }
+    }
+
+    function resetAutoScroll() {
+        stopAutoScroll();
+        startAutoScroll();
+    }
+
+    // Pause on hover
+    scene.addEventListener("mouseenter", stopAutoScroll);
+    scene.addEventListener("mouseleave", startAutoScroll);
+
+    // ── Scroll-reveal: cards start stacked, fan out when in view ──
+    // Set initial stacked state (no transitions)
+    cards.forEach(card => {
+        card.classList.add("deck-dealing");
+        card.style.transform = "translateZ(-300px) scale(0.3)";
+        card.style.opacity = "0";
+        card.style.zIndex = "0";
+        void card.offsetWidth;
+        card.classList.remove("deck-dealing");
+    });
+
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !revealed) {
+                    revealed = true;
+                    // Stagger the deal-in: each card fans to position with offset delay
+                    cards.forEach((card, i) => {
+                        const delay = i * 80;
+                        setTimeout(() => {
+
+                            let offset = i - active;
+
+                            const half = Math.floor(cards.length / 2);
+
+                            if (offset > half) {
+                                offset -= cards.length;
+                            }
+
+                            if (offset < -half) {
+                                offset += cards.length;
+                            }
+
+                            const s = getTransform(offset);
+
+                            card.style.transform = s.transform;
+                            card.style.opacity = s.opacity;
+                            card.style.zIndex = s.zIndex;
+                            card.classList.toggle("deck-active", i === active);
+                        }, delay);
+                    });
+
+                    // Start autoscroll after deal-in animation finishes
+                    setTimeout(startAutoScroll, cards.length * 80 + 700);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.25 }
+    );
+    revealObserver.observe(scene);
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopAutoScroll();
+        } else {
+            startAutoScroll();
+        }
+    });
+}
+
+/* ============================================================
+   14. Soft Skills Infinite Marquee
+   ============================================================ */
+function initSoftSkillsMarquee() {
+    const container = document.querySelector(".soft-skills-container");
+    if (!container) return;
+
+    const cards = Array.from(container.querySelectorAll(".soft-skill-card-modern"));
+    if (cards.length === 0) return;
+
+    // Clone all existing cards to create the seamless infinite scroll marquee loop
+    cards.forEach(card => {
+        const clone = card.cloneNode(true);
+        container.appendChild(clone);
+    });
+
+    let isPaused = false;
+    let speed = 0.8; // pixels per frame
+
+    // Wait a brief moment for DOM layout calculation
+    setTimeout(() => {
+        // The wrap-around distance is exactly the offset of the first cloned card
+        const boundaryObj = container.children[cards.length];
+        if (!boundaryObj) return;
+
+        const maxScroll = boundaryObj.offsetLeft - container.offsetLeft;
+
+        let lastTime = performance.now();
+        let scrollAccumulator = container.scrollLeft;
+
+        function step(timestamp) {
+            const delta = timestamp - lastTime;
+            lastTime = timestamp;
+
+            // Cap delta to prevent huge jumps on tab switch/lag spikes
+            const factor = Math.min(delta / 16.666, 4);
+
+            if (!isPaused) {
+                scrollAccumulator += speed * factor;
+
+                // Wrap around scroll positions
+                if (scrollAccumulator >= maxScroll) {
+                    scrollAccumulator -= maxScroll;
+                } else if (scrollAccumulator < 0) {
+                    scrollAccumulator += maxScroll;
+                }
+
+                container.scrollLeft = Math.floor(scrollAccumulator);
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Mouse listeners to toggle play/pause state
+        container.addEventListener("mouseenter", () => { isPaused = true; });
+        container.addEventListener("mouseleave", () => {
+            isPaused = false;
+            scrollAccumulator = container.scrollLeft;
+            lastTime = performance.now();
+        });
+
+        // Touch listeners to support mobile touch pause and drag-scrolling wrap-around
+        container.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+        container.addEventListener("touchend", () => {
+            isPaused = false;
+            scrollAccumulator = container.scrollLeft;
+            lastTime = performance.now();
+        }, { passive: true });
+
+        // Backup safety check: if users manually scroll the container, sync our accumulator
+        container.addEventListener("scroll", () => {
+            if (isPaused) {
+                // If scroll exceeds limit, wrap it so they can scroll infinitely by hand
+                if (container.scrollLeft >= maxScroll) {
+                    container.scrollLeft -= maxScroll;
+                } else if (container.scrollLeft < 0) {
+                    container.scrollLeft += maxScroll;
+                }
+                scrollAccumulator = container.scrollLeft;
+            }
+        }, { passive: true });
+
+        // Start animation
+        requestAnimationFrame(step);
+    }, 150);
+}
+
+/* ============================================================
+   15. Dark and Light Theme Toggle
+   ============================================================ */
+function initThemeToggle() {
+    const toggleBtn = document.getElementById("themeToggle");
+    const icon = document.getElementById("themeIcon");
+    if (!toggleBtn || !icon) return;
+
+    // Helper functions
+    const setLightTheme = () => {
+        document.documentElement.setAttribute("data-theme", "light");
+        icon.className = "bi bi-sun-fill";
+        localStorage.setItem("theme", "light");
+    };
+
+    const setDarkTheme = () => {
+        document.documentElement.removeAttribute("data-theme");
+        icon.className = "bi bi-moon-fill";
+        localStorage.setItem("theme", "dark");
+    };
+
+    // Initialize theme based on storage or preferences
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+        setLightTheme();
+    } else if (savedTheme === "dark") {
+        setDarkTheme();
+    } else {
+        // Fallback to system preference
+        const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (prefersLight) {
+            setLightTheme();
+        } else {
+            setDarkTheme();
+        }
+    }
+
+    // Toggle click event
+    toggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute("data-theme");
+        if (currentTheme === "light") {
+            setDarkTheme();
+        } else {
+            setLightTheme();
+        }
+
+        // Add brief scale pop animation to custom button
+        toggleBtn.style.transform = "scale(0.85)";
+        setTimeout(() => {
+            toggleBtn.style.transform = "";
+        }, 150);
+    });
+}
+
+

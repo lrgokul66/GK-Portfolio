@@ -633,6 +633,16 @@ body {
     background: var(--bg-card);
 }
 
+.skill-title1 {
+    text-align: center;
+    font-weight: bold;
+}
+
+.skill-title2 {
+    text-align: center;
+    font-weight: bold;
+}
+
 .skill-progress-card {
     background: var(--bg-glass);
     border: 1px solid var(--border-color);
@@ -1464,4 +1474,826 @@ body {
     .hero-title {
         font-size: 2rem;
     }
+}
+
+/* ── Profile Photo & Initials Fallback ─────────────────────── */
+.hero-image-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.profile-initials-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1A1B35 0%, #0D0E1A 100%);
+    font-family: 'Poppins', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.profile-initials-fallback span {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+/* ── Skills Marquee Ticker ──────────────────────────────────── */
+.ticker-wrapper {
+    overflow: hidden;
+    width: 100%;
+    /* soft-fade left & right edges */
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            #000 8%,
+            #000 92%,
+            transparent 100%);
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            #000 8%,
+            #000 92%,
+            transparent 100%);
+}
+
+.ticker-track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+}
+
+/* Scroll left (tech skills) */
+.ticker-left {
+    animation: ticker-scroll-left 28s linear infinite;
+}
+
+.ticker-left:hover {
+    animation-play-state: paused;
+}
+
+/* Scroll right (soft skills) */
+.ticker-right {
+    animation: ticker-scroll-right 28s linear infinite;
+}
+
+.ticker-right:hover {
+    animation-play-state: paused;
+}
+
+@keyframes ticker-scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes ticker-scroll-right {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.ticker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.65rem 1.4rem;
+    border-radius: 99px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+    transition: var(--transition);
+    cursor: default;
+}
+
+.ticker-pill:hover {
+    border-color: var(--primary);
+    background: rgba(108, 99, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.ticker-pill i {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.ticker-pill span {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.ticker-pill em {
+    font-style: normal;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: rgba(67, 230, 181, 0.1);
+    padding: 2px 8px;
+    border-radius: 99px;
+}
+
+/* Soft-skills row: pink accent */
+.ticker-pill--soft i {
+    color: var(--secondary);
+}
+
+.ticker-pill--soft:hover {
+    border-color: var(--secondary);
+    background: rgba(255, 101, 132, 0.08);
+    box-shadow: 0 4px 20px rgba(255, 101, 132, 0.2);
+}
+
+/* ── Education Bento Grid ───────────────────────────────────── */
+.edu-bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+}
+
+/* Featured card spans full width of first row */
+.edu-card--featured {
+    grid-column: 1 / -1;
+}
+
+.edu-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.edu-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-6px);
+}
+
+.edu-card--featured {
+    background: linear-gradient(135deg,
+            rgba(108, 99, 255, 0.1) 0%,
+            rgba(255, 101, 132, 0.06) 100%);
+    border-color: rgba(108, 99, 255, 0.3);
+}
+
+.edu-card--featured:hover {
+    border-color: var(--primary);
+    box-shadow: 0 12px 50px rgba(108, 99, 255, 0.25);
+}
+
+/* Glowing radial in the background of featured card */
+.edu-glow {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108, 99, 255, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Big translucent number badge */
+.edu-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.25;
+    flex-shrink: 0;
+    transition: opacity 0.35s ease;
+    user-select: none;
+}
+
+.edu-card:hover .edu-number {
+    opacity: 0.5;
+}
+
+.edu-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.edu-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.edu-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.edu-badge--degree {
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--primary-light);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+}
+
+.edu-badge--diploma {
+    background: rgba(67, 230, 181, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(67, 230, 181, 0.25);
+}
+
+.edu-badge--cert {
+    background: rgba(255, 101, 132, 0.12);
+    color: var(--secondary);
+    border: 1px solid rgba(255, 101, 132, 0.25);
+}
+
+.edu-year {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.edu-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.edu-institution {
+    font-size: 0.88rem;
+    color: var(--primary-light);
+    margin-bottom: 0.6rem;
+}
+
+.edu-institution i {
+    opacity: 0.7;
+}
+
+.edu-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.edu-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.edu-chips span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(108, 99, 255, 0.1);
+    color: var(--primary-light);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+}
+
+/* Responsive: collapse bento to single column on mobile */
+@media (max-width: 768px) {
+    .edu-bento {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-card--featured {
+        grid-column: 1;
+    }
+
+    .edu-number {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .edu-card {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.4rem;
+    }
+
+    .ticker-pill {
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* ── Technical Skills – Stagger Slide-Left Animation ────────── */
+
+/* Base hidden state: off-screen left, invisible */
+.skill-slide {
+    opacity: 0;
+    transform: translateX(-48px);
+    transition:
+        opacity 0.5s ease calc(var(--i, 0) * 0.1s),
+        transform 0.5s cubic-bezier(0.22, 0.68, 0, 1.2) calc(var(--i, 0) * 0.1s);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Becomes visible when JS adds .visible */
+.skill-slide.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Glowing left accent bar */
+.skill-slide-accent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--grad-primary);
+    border-radius: 99px 0 0 99px;
+    opacity: 0;
+    transition: opacity 0.4s ease calc(var(--i, 0) * 0.1s + 0.3s);
+}
+
+.skill-slide.visible .skill-slide-accent {
+    opacity: 1;
+}
+
+/* Hover: accent glows outward */
+.skill-progress-card:hover .skill-slide-accent {
+    box-shadow: 0 0 12px 2px rgba(108, 99, 255, 0.5);
+}
+
+/* Skill label row with meta on the right */
+.skill-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Level chip */
+.skill-level-chip {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 99px;
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--primary-light);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.skill-level-chip--mid {
+    background: rgba(67, 230, 181, 0.12);
+    color: var(--accent);
+    border-color: rgba(67, 230, 181, 0.3);
+}
+
+/* ── 3D Fan Deck ─────────────────────────────────────────────── */
+.skill-deck-scene {
+    perspective: 900px;
+    perspective-origin: 50% 60%;
+    width: 100%;
+    padding-top: 1.5rem;
+}
+
+.skill-deck {
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-deck-card {
+    position: absolute;
+    width: 210px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1.4rem 1.2rem 1.2rem;
+    cursor: pointer;
+    transition:
+        transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        opacity 0.55s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    user-select: none;
+}
+
+.skill-deck-card.deck-active {
+    border-color: rgba(108, 99, 255, 0.45);
+    box-shadow: 0 12px 50px rgba(108, 99, 255, 0.25);
+    cursor: default;
+}
+
+.skill-deck-card:not(.deck-active):hover {
+    border-color: var(--primary);
+}
+
+/* Icon circle */
+.skill-deck-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(108, 99, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    transition: background 0.3s ease;
+}
+
+.skill-deck-card.deck-active .skill-deck-icon-wrap {
+    background: rgba(108, 99, 255, 0.18);
+}
+
+.skill-deck-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.skill-deck-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.skill-deck-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.skill-deck-pct {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    line-height: 1;
+}
+
+.skill-deck-progress {
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(108, 99, 255, 0.1);
+    overflow: hidden;
+    margin-top: 0.25rem;
+}
+
+/* Controls */
+.skill-deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.deck-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.deck-nav-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-light);
+    background: rgba(108, 99, 255, 0.1);
+    transform: scale(1.1);
+}
+
+/* Dots */
+.deck-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.deck-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-color);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0;
+}
+
+.deck-dot.active {
+    background: var(--primary);
+    transform: scale(1.3);
+    box-shadow: 0 0 8px rgba(108, 99, 255, 0.6);
+}
+
+/* deal-in: applied by JS just before fan-out */
+.skill-deck-card.deck-dealing {
+    transition: none !important;
+}
+
+@media (max-width: 576px) {
+    .skill-deck {
+        height: 200px;
+    }
+
+    .skill-deck-card {
+        width: 180px;
+        padding: 1.1rem 1rem;
+    }
+
+    .skill-deck-pct {
+        font-size: 1.3rem;
+    }
+}
+
+/* ── Modern Soft Skills Cards & Scroll Tilt Animations ──────── */
+.soft-skills-container {
+    display: flex;
+    gap: 1.8rem;
+    overflow-x: auto;
+    padding: 2rem 0.8rem;
+    scrollbar-width: none;
+    /* Hide standard scrollbar in Firefox */
+}
+
+/* Hide Scrollbar for Soft Skills Container */
+.soft-skills-container::-webkit-scrollbar {
+    display: none;
+    /* Hide WebKit scrollbar in Chrome/Safari/Edge */
+}
+
+.soft-skill-card-modern {
+    flex: 0 0 290px;
+    min-height: 310px;
+    border-radius: 24px;
+    padding: 2.2rem 1.8rem;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition:
+        transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.6s ease;
+    transform: rotate(var(--tilt, 0deg));
+    position: relative;
+    overflow: hidden;
+}
+
+.soft-skill-card-modern:hover {
+    transform: translateY(-12px) scale(1.05) rotate(0deg) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+/* Icon wrap styling */
+.soft-skill-icon-wrap {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    transition: transform 0.4s ease;
+}
+
+.soft-skill-card-modern:hover .soft-skill-icon-wrap {
+    transform: scale(1.15) rotate(-10deg);
+}
+
+.soft-skill-card-body {
+    margin-top: auto;
+}
+
+.soft-skill-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.soft-skill-card-desc {
+    font-size: 0.90rem;
+    line-height: 1.5;
+    opacity: 0.88;
+    margin-bottom: 0;
+    font-weight: 450;
+}
+
+/* Modern Card Color Themes matching reference images */
+.soft-skill-card-modern--green {
+    background: linear-gradient(135deg, #27ae60, #2ece71);
+}
+
+.soft-skill-card-modern--blue {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+}
+
+.soft-skill-card-modern--red {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+}
+
+.soft-skill-card-modern--purple {
+    background: linear-gradient(135deg, #8e44ad, #9b59b6);
+}
+
+.soft-skill-card-modern--teal {
+    background: linear-gradient(135deg, #16a085, #1abc9c);
+}
+
+@media (max-width: 768px) {
+    .soft-skills-container {
+        gap: 1.2rem;
+        padding: 1.5rem 0.5rem;
+    }
+
+    .soft-skill-card-modern {
+        flex: 0 0 250px;
+        min-height: 270px;
+        padding: 1.8rem 1.4rem;
+    }
+
+    .soft-skill-card-title {
+        font-size: 1.2rem;
+    }
+
+    .soft-skill-card-desc {
+        font-size: 0.85rem;
+    }
+}
+
+/* ── Theme Toggle Button Stylings ──────── */
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: var(--transition);
+    margin-left: auto;
+    /* Push next to toggler on mobile */
+    margin-right: 15px;
+    /* Spacing from toggler on mobile */
+    z-index: 1010;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--bg-glass);
+    border-color: var(--primary);
+    color: var(--primary-light);
+    transform: scale(1.08);
+}
+
+@media (min-width: 992px) {
+    .theme-toggle-btn {
+        margin-left: 1.2rem;
+        /* Spacing from final nav item on desktop */
+        margin-right: 0;
+    }
+}
+
+/* ── Light Mode Custom Property Overrides ──────── */
+html[data-theme="light"] {
+    /* Primary brand colors are preserved for design consistency, but neutrals are adjusted */
+    --bg-dark: #F5F6FA;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #EBEFFF;
+    --border-color: rgba(108, 99, 255, 0.12);
+    --bg-glass: rgba(108, 99, 255, 0.04);
+
+    /* Light Mode Typography contrast */
+    --text-primary: #1A1C30;
+    --text-secondary: #686C8E;
+    --text-muted: #9AA0C5;
+
+    /* Light Mode Gradients */
+    --grad-hero: linear-gradient(135deg, #F5F6FA 0%, #E9ECFF 50%, #F5F6FA 100%);
+    --grad-card: linear-gradient(135deg, rgba(108, 99, 255, 0.04) 0%, rgba(255, 101, 132, 0.02) 100%);
+    --shadow-card: 0 8px 32px rgba(108, 99, 255, 0.05);
+    --shadow-glow: 0 0 30px rgba(108, 99, 255, 0.08);
+}
+
+/* Light mode specific adjustment overrides */
+html[data-theme="light"] #mainNav {
+    background: rgba(245, 246, 250, 0.85) !important;
+    border-bottom: 1px solid rgba(108, 99, 255, 0.06);
+}
+
+html[data-theme="light"] #mainNav.scrolled {
+    background: #F5F6FA !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="light"] .navbar-brand,
+html[data-theme="light"] .nav-link {
+    color: #1A1C30 !important;
+}
+
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link.active {
+    color: var(--primary) !important;
+}
+
+html[data-theme="light"] .hero-badge {
+    background: rgba(67, 230, 181, 0.15) !important;
+    color: #16a085 !important;
+}
+
+html[data-theme="light"] .stats-card,
+html[data-theme="light"] .experience-item,
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .certification-item,
+html[data-theme="light"] .resume-preview-box,
+html[data-theme="light"] .contact-info-card,
+html[data-theme="light"] .contact-form-container {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(108, 99, 255, 0.08) !important;
+}
+
+html[data-theme="light"] .form-control {
+    background: #F9FAFC !important;
+    border-color: rgba(108, 99, 255, 0.1) !important;
+    color: #1A1C30 !important;
+}
+
+html[data-theme="light"] .form-control:focus {
+    border-color: var(--primary) !important;
+    background: #FFFFFF !important;
+}
+
+html[data-theme="light"] .edu-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(108, 99, 255, 0.06) !important;
+}
+
+html[data-theme="light"] .edu-card--featured {
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.05) 0%, rgba(255, 101, 132, 0.02) 100%) !important;
+}
+
+html[data-theme="light"] .skill-deck-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(108, 99, 255, 0.08) !important;
+}
+
+html[data-theme="light"] .skill-deck-card.deck-active {
+    border-color: var(--primary) !important;
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.08) !important;
 }

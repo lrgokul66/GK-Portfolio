@@ -1,15 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Alex Morgan – Full Stack Developer specializing in HTML, CSS, Bootstrap, JavaScript, and MySQL. View projects, skills, and contact info." />
+  <meta name="description"
+    content="Gokulraj L – Full Stack Developer specializing in HTML, CSS, Bootstrap, JavaScript, and MySQL. View projects, skills, and contact info." />
   <meta name="keywords" content="Full Stack Developer, HTML, CSS, Bootstrap, JavaScript, MySQL, Portfolio" />
-  <meta name="author" content="Alex Morgan" />
-  <meta property="og:title" content="Alex Morgan | Full Stack Developer Portfolio" />
-  <meta property="og:description" content="Professional portfolio of Alex Morgan – Full Stack Developer." />
+  <meta name="author" content="Gokulraj L" />
+  <meta property="og:title" content="Gokulraj L | Full Stack Developer Portfolio" />
+  <meta property="og:description" content="Professional portfolio of Gokulraj L – Full Stack Developer." />
   <meta property="og:type" content="website" />
-  <title>Alex Morgan | Full Stack Developer Portfolio</title>
+  <title>Gokulraj L | Full Stack Developer Portfolio</title>
 
   <!-- Bootstrap 5 CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
@@ -18,910 +20,1089 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet" />
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      LOADING SCREEN
 ═══════════════════════════════════════════════════════════ -->
-<div id="loading-screen">
-  <div class="loader-ring"></div>
-  <p class="loader-text">Loading Portfolio…</p>
-</div>
+  <div id="loading-screen">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Loading Portfolio…</p>
+  </div>
 
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      NAVBAR
 ═══════════════════════════════════════════════════════════ -->
-<nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
-    <a class="navbar-brand" href="#home">AM</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-      <ul class="navbar-nav gap-1">
-        <li class="nav-item"><a class="nav-link" href="#home"           data-section="home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about"          data-section="about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#skills"         data-section="skills">Skills</a></li>
-        <li class="nav-item"><a class="nav-link" href="#education"      data-section="education">Education</a></li>
-        <li class="nav-item"><a class="nav-link" href="#experience"     data-section="experience">Experience</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects"       data-section="projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#certifications" data-section="certifications">Certs</a></li>
-        <li class="nav-item"><a class="nav-link" href="#resume"         data-section="resume">Resume</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact"        data-section="contact">Contact</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">GK</a>
 
-<!-- ═══════════════════════════════════════════════════════════
+      <!-- Theme Toggle Option on Top Bar -->
+      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+      </button>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="#home" data-section="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" data-section="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" data-section="skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education" data-section="education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience" data-section="experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications" data-section="certifications">Certs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume" data-section="resume">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
      HERO SECTION
 ═══════════════════════════════════════════════════════════ -->
-<section id="home" class="section-padding">
-  <div class="container position-relative" style="z-index:2;">
-    <div class="row align-items-center gy-5">
+  <section id="home" class="section-padding">
+    <div class="container position-relative" style="z-index:2;">
+      <div class="row align-items-center gy-5">
 
-      <!-- Text -->
-      <div class="col-lg-6">
-        <div class="hero-badge"><span class="dot"></span> Open to Work &amp; Freelance</div>
-        <h1 class="hero-title">
-          Hi, I'm <span class="gradient-text">Alex Morgan</span>
-        </h1>
-        <div class="hero-typed-wrapper">
-          <span class="typed-prefix">&gt;_</span>
-          <span id="typed-text"></span><span class="cursor-blink"></span>
+        <!-- Text -->
+        <div class="col-lg-6">
+          <div class="hero-badge"><span class="dot"></span> Open to Work &amp; Freelance</div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Gokulraj L</span>
+          </h1>
+          <div class="hero-typed-wrapper">
+            <span class="typed-prefix">&gt;_</span>
+            <span id="typed-text"></span><span class="cursor-blink"></span>
+          </div>
+          <p class="hero-tagline">
+            Passionate developer crafting fast, responsive, and visually stunning web experiences
+            with clean code and modern technologies.
+          </p>
+          <div class="hero-buttons">
+            <a href="images/GOKULRAJ RESUME.pdf" download class="btn-primary-custom">
+              <i class="bi bi-download"></i> Download Resume
+            </a>
+            <a href="#contact" class="btn-outline-custom">
+              <i class="bi bi-envelope"></i> Contact Me
+            </a>
+          </div>
+          <div class="hero-social">
+            <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub"> <i
+                class="bi bi-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" title="LinkedIn"> <i
+                class="bi bi-linkedin"></i></a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener" title="Twitter"> <i
+                class="bi bi-twitter-x"></i></a>
+            <a href="mailto:alex@example.com" title="Email"> <i class="bi bi-envelope-fill"></i></a>
+          </div>
         </div>
-        <p class="hero-tagline">
-          Passionate developer crafting fast, responsive, and visually stunning web experiences
-          with clean code and modern technologies.
-        </p>
-        <div class="hero-buttons">
-          <a href="images/Alex_Morgan_Resume.pdf" download class="btn-primary-custom">
-            <i class="bi bi-download"></i> Download Resume
-          </a>
-          <a href="#contact" class="btn-outline-custom">
-            <i class="bi bi-envelope"></i> Contact Me
-          </a>
-        </div>
-        <div class="hero-social">
-          <a href="https://github.com/"    target="_blank" rel="noopener" title="GitHub">   <i class="bi bi-github"></i></a>
-          <a href="https://linkedin.com/"  target="_blank" rel="noopener" title="LinkedIn"> <i class="bi bi-linkedin"></i></a>
-          <a href="https://twitter.com/"   target="_blank" rel="noopener" title="Twitter">  <i class="bi bi-twitter-x"></i></a>
-          <a href="mailto:alex@example.com"                               title="Email">    <i class="bi bi-envelope-fill"></i></a>
-        </div>
-      </div>
 
-      <!-- Profile Image -->
-      <div class="col-lg-6 d-flex justify-content-center">
-        <div class="hero-image-wrap">
-          <div class="hero-image-ring">
-            <!-- SVG Avatar (replace with a real photo: <img src="images/profile.jpg" alt="Alex Morgan">) -->
-            <svg class="profile-svg-placeholder" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#1A1B35"/>
-                  <stop offset="100%" style="stop-color:#0D0E1A"/>
-                </linearGradient>
-                <linearGradient id="body-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#6C63FF"/>
-                  <stop offset="100%" style="stop-color:#4A42D6"/>
-                </linearGradient>
-                <clipPath id="circle-clip"><circle cx="170" cy="170" r="170"/></clipPath>
-              </defs>
-              <circle cx="170" cy="170" r="170" fill="url(#bg-grad)" clip-path="url(#circle-clip)"/>
-              <!-- Body -->
-              <ellipse cx="170" cy="290" rx="90" ry="60" fill="url(#body-grad)" clip-path="url(#circle-clip)"/>
-              <!-- Shirt collar -->
-              <path d="M145 250 L170 270 L195 250 L185 240 L170 255 L155 240 Z" fill="#4A42D6" clip-path="url(#circle-clip)"/>
-              <!-- Neck -->
-              <rect x="158" y="210" width="24" height="35" rx="12" fill="#FDBCB0" clip-path="url(#circle-clip)"/>
-              <!-- Head -->
-              <ellipse cx="170" cy="190" rx="52" ry="58" fill="#FDBCB0" clip-path="url(#circle-clip)"/>
-              <!-- Hair -->
-              <ellipse cx="170" cy="138" rx="52" ry="22" fill="#2C1810" clip-path="url(#circle-clip)"/>
-              <rect x="118" y="138" width="104" height="20" fill="#2C1810" clip-path="url(#circle-clip)"/>
-              <!-- Eyes -->
-              <ellipse cx="153" cy="185" rx="7" ry="8" fill="#fff"/>
-              <ellipse cx="153" cy="186" rx="4" ry="5" fill="#2C1810"/>
-              <ellipse cx="153" cy="186" rx="2" ry="2.5" fill="#000"/>
-              <ellipse cx="187" cy="185" rx="7" ry="8" fill="#fff"/>
-              <ellipse cx="187" cy="186" rx="4" ry="5" fill="#2C1810"/>
-              <ellipse cx="187" cy="186" rx="2" ry="2.5" fill="#000"/>
-              <!-- Eyebrows -->
-              <path d="M145 175 Q153 171 161 175" stroke="#2C1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <path d="M179 175 Q187 171 195 175" stroke="#2C1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <!-- Nose -->
-              <path d="M170 193 Q166 203 170 205 Q174 203 170 193" fill="#F0A898"/>
-              <!-- Smile -->
-              <path d="M158 212 Q170 222 182 212" stroke="#D4826A" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <!-- Laptop hint -->
-              <rect x="90" y="298" width="160" height="8" rx="4" fill="#6C63FF" opacity="0.6" clip-path="url(#circle-clip)"/>
-            </svg>
+        <!-- Profile Image -->
+        <div class="col-lg-6 d-flex justify-content-center">
+          <div class="hero-image-wrap">
+            <div class="hero-image-ring">
+              <!-- ✏️ Replace images/profile.jpg with your personal photo -->
+              <img src="images/profile.jpg" alt="Gokulraj L – Full Stack Developer"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <!-- Fallback initials avatar shown when photo is missing -->
+              <div class="profile-initials-fallback" style="display:none;">
+                <span>GK</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <!-- Scroll indicator -->
-  <div class="hero-scroll-indicator">
-    <span>Scroll</span>
-    <span class="scroll-dot"></span>
-    <i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
-  </div>
-</section>
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <span class="scroll-dot"></span>
+      <i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+    </div>
+  </section>
 
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      ABOUT SECTION
 ═══════════════════════════════════════════════════════════ -->
-<section id="about" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p class="typed-prefix" style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">01. about_me</p>
-      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">A little about who I am, what I do, and what drives me.</p>
-    </div>
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+        <!--<p class="typed-prefix" style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">01.
+          about_me</p>-->
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">A little about who I am, what I do, and what drives me.</p>
+      </div>
 
-    <!-- Stats -->
-    <div class="row g-4 mb-5">
-      <div class="col-6 col-md-3 reveal"><div class="about-stat-card"><div class="stat-number">2+</div><div class="stat-label">Years Experience</div></div></div>
-      <div class="col-6 col-md-3 reveal"><div class="about-stat-card"><div class="stat-number">15+</div><div class="stat-label">Projects Completed</div></div></div>
-      <div class="col-6 col-md-3 reveal"><div class="about-stat-card"><div class="stat-number">5+</div><div class="stat-label">Tech Skills</div></div></div>
-      <div class="col-6 col-md-3 reveal"><div class="about-stat-card"><div class="stat-number">100%</div><div class="stat-label">Client Satisfaction</div></div></div>
-    </div>
-
-    <div class="row gy-5 align-items-start">
-      <!-- Summary & Objective -->
-      <div class="col-lg-6 reveal">
-        <h4 class="fw-700 mb-3" style="font-family:'Poppins',sans-serif;">Who Am I?</h4>
-        <p style="color:var(--text-secondary); line-height:1.9; margin-bottom:1rem;">
-          I'm <strong style="color:var(--text-primary);">Alex Morgan</strong>, a dedicated Full Stack Web Developer
-          based in Bangalore, India. I specialize in building responsive, high-performance web applications
-          using <strong style="color:var(--primary-light);">HTML5, CSS3, Bootstrap 5, JavaScript</strong>, and
-          <strong style="color:var(--primary-light);">MySQL</strong>.
-        </p>
-        <p style="color:var(--text-secondary); line-height:1.9; margin-bottom:1.5rem;">
-          I hold a <strong style="color:var(--text-primary);">B.E in Computer Science Engineering</strong> and am
-          passionate about turning complex problems into elegant, user-centric digital solutions.
-        </p>
-        <div style="background:var(--bg-glass); border:1px solid var(--border-color); border-radius:var(--border-radius); padding:1.2rem;">
-          <h6 class="fw-bold mb-2" style="color:var(--accent);"><i class="bi bi-bullseye me-2"></i>Career Objective</h6>
-          <p style="color:var(--text-secondary); font-size:.9rem; margin:0; line-height:1.8;">
-            To leverage my full-stack development skills in a dynamic organization where I can contribute
-            to impactful projects, continuously grow professionally, and deliver measurable value through
-            clean, maintainable code and thoughtful UI design.
-          </p>
+      <!-- Stats -->
+      <div class="row g-4 mb-5">
+        <div class="col-6 col-md-3 reveal">
+          <div class="about-stat-card">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="about-stat-card">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="about-stat-card">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Tech Skills</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="about-stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
         </div>
       </div>
 
-      <!-- Personal Info -->
-      <div class="col-lg-6 reveal">
-        <h4 class="fw-700 mb-3" style="font-family:'Poppins',sans-serif;">Personal Info</h4>
-        <ul class="info-list">
-          <li><i class="bi bi-person-fill info-icon"></i><span class="info-label">Full Name</span> Alex Morgan</li>
-          <li><i class="bi bi-geo-alt-fill info-icon"></i><span class="info-label">Location</span> Bangalore, Karnataka, India</li>
-          <li><i class="bi bi-envelope-fill info-icon"></i><span class="info-label">Email</span> alex@example.com</li>
-          <li><i class="bi bi-telephone-fill info-icon"></i><span class="info-label">Phone</span> +91 98765 43210</li>
-          <li><i class="bi bi-calendar-fill info-icon"></i><span class="info-label">Date of Birth</span> 15 March 2002</li>
-          <li><i class="bi bi-translate info-icon"></i><span class="info-label">Languages</span> English, Hindi, Kannada</li>
-          <li><i class="bi bi-laptop-fill info-icon"></i><span class="info-label">Availability</span> Full-time / Freelance</li>
-          <li><i class="bi bi-mortarboard-fill info-icon"></i><span class="info-label">Education</span> B.E Computer Science</li>
-        </ul>
-        <a href="images/Alex_Morgan_Resume.pdf" download class="btn-primary-custom mt-4 d-inline-flex">
-          <i class="bi bi-download"></i> Download Resume
-        </a>
+      <div class="row gy-5 align-items-start">
+        <!-- Summary & Objective -->
+        <div class="col-lg-6 reveal">
+          <h4 class="fw-700 mb-3" style="font-family:'Poppins',sans-serif;">Who Am I?</h4>
+          <p style="color:var(--text-secondary); line-height:1.9; margin-bottom:1rem;">
+            I'm <strong style="color:var(--text-primary);">Gokulraj L</strong>, I completed a diploma in civil
+            engineering in 2019. I worked as a junior quantity surveyor from July
+            2019 to June 2021 and as a junior rebar detailer from February 2022 to June 2023.<br>
+          <ul>
+            <li>I have completed a course in <strong style="color:var(--primary-light);">Java with Spring Boot and
+                MySQL</strong> due to my interest in the field of
+              development.</li>
+            <li>I am seeking for an entry-level work opportunity in <strong style="color:var(--primary-light);"> Full
+                Stack Development.</strong></li>
+            <li>Currently pursuing a <strong style="color:var(--primary-light);">Bachelor of Engineering in Computer
+                Science Engineering</strong> (2023–2027)
+              to strengthen my knowledge in software development and computer science fundamentals.</li>
+          </ul>
+          I specialize in building responsive, high-performance web applications using <strong
+            style="color:var(--primary-light);">HTML5, CSS3, Bootstrap 5, JavaScript, </strong> and <strong
+            style="color:var(--primary-light);">MySQL</strong>.
+          </p>
+          <!--         <p style="color:var(--text-secondary); line-height:1.9; margin-bottom:1.5rem;">
+            I hold a <strong style="color:var(--text-primary);">B.E in Computer Science Engineering</strong> and am
+            passionate about turning complex problems into elegant, user-centric digital solutions.
+          </p>-->
+          <div
+            style="background:var(--bg-glass); border:1px solid var(--border-color); border-radius:var(--border-radius); padding:1.2rem;">
+            <h6 class="fw-bold mb-2" style="color:var(--accent);"><i class="bi bi-bullseye me-2"></i>Career Objective
+            </h6>
+            <p style="color:var(--text-secondary); font-size:.9rem; margin:0; line-height:1.8;">
+              To leverage my full-stack development skills in a dynamic organization where I can contribute
+              to impactful projects, continuously grow professionally, and deliver measurable value through
+              clean, maintainable code and thoughtful UI design.
+            </p>
+          </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="col-lg-6 reveal">
+          <h4 class="fw-700 mb-3" style="font-family:'Poppins',sans-serif;">Personal Info</h4>
+          <ul class="info-list">
+            <li><i class="bi bi-person-fill info-icon"></i><span class="info-label">Full Name</span> Gokulraj L</li>
+            <li><i class="bi bi-geo-alt-fill info-icon"></i><span class="info-label">Location</span> Chokkanathanputhur,
+              Rajapalayam Taluk, Virudhunagar District, Tamil Nadu, India. Pin code: 626121</li>
+            <li><i class="bi bi-envelope-fill info-icon"></i><span class="info-label">Email</span> lr.gokulraj@gmail.com
+            </li>
+            <li><i class="bi bi-telephone-fill info-icon"></i><span class="info-label">Phone</span> +91 73976 90753</li>
+            <li><i class="bi bi-calendar-fill info-icon"></i><span class="info-label">Date of Birth</span> 06 June 2000
+            </li>
+            <li><i class="bi bi-translate info-icon"></i><span class="info-label">Languages</span> Tamil, English</li>
+            <li><i class="bi bi-laptop-fill info-icon"></i><span class="info-label">Availability</span> Full-time /
+              Freelance</li>
+            <li><i class="bi bi-mortarboard-fill info-icon"></i><span class="info-label">Education</span> B.E Computer
+              Science</li>
+          </ul>
+          <a href="images/GOKULRAJ RESUME.pdf" download class="btn-primary-custom mt-4 d-inline-flex">
+            <i class="bi bi-download"></i> Download Resume
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════════════════════════════════════════════════════════
+
+  <!-- ═══════════════════════════════════════════════════════════
      SKILLS SECTION
 ═══════════════════════════════════════════════════════════ -->
-<section id="skills" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p class="typed-prefix" style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">02. my_skills</p>
-      <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Technologies I work with daily and skills I have honed over the years.</p>
-    </div>
+  <section id="skills" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+        <!--<p class="typed-prefix" style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">02.
+          skills</p>-->
+        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Technologies I work with daily and skills I have honed over the years.</p>
+      </div>
 
-    <div class="row gy-5">
-      <!-- Technical Skills -->
-      <div class="col-lg-6">
-        <h5 class="fw-bold mb-4" style="font-family:'Poppins',sans-serif;"><i class="bi bi-code-slash me-2" style="color:var(--primary);"></i>Technical Skills</h5>
-        <div class="skill-progress-card reveal">
-          <div class="skill-label">
-            <span class="skill-name"><i class="bi bi-filetype-html"></i> HTML5</span>
-            <span class="skill-pct">95%</span>
+      <div class="row">
+        <!-- Technical Skills - 3D Fan Deck -->
+        <div class="col-12">
+          <h5 class="skill-title1" style="font-family:'Poppins',sans-serif;">
+            <i class="bi bi-code-slash me-2" style="color:var(--primary);"></i>Technical Skills
+          </h5>
+          <div class="skill-deck-scene" id="skillDeckScene">
+            <div class="skill-deck" id="skillDeck">
+              <!-- Card 0: HTML5 -->
+              <div class="skill-deck-card" data-idx="0">
+                <div class="skill-deck-icon-wrap"><i class="bi bi-filetype-html"></i></div>
+                <div class="skill-deck-body">
+                  <div class="skill-deck-top">
+                    <span class="skill-deck-name">HTML5</span>
+                    <span class="skill-level-chip">Expert</span>
+                  </div>
+                  <div class="skill-deck-pct">95%</div>
+                  <div class="progress skill-deck-progress">
+                    <div class="progress-bar" data-width="95%" role="progressbar" aria-valuenow="95" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 1: CSS3 -->
+              <div class="skill-deck-card" data-idx="1">
+                <div class="skill-deck-icon-wrap"><i class="bi bi-filetype-css"></i></div>
+                <div class="skill-deck-body">
+                  <div class="skill-deck-top">
+                    <span class="skill-deck-name">CSS3</span>
+                    <span class="skill-level-chip">Expert</span>
+                  </div>
+                  <div class="skill-deck-pct">90%</div>
+                  <div class="progress skill-deck-progress">
+                    <div class="progress-bar" data-width="90%" role="progressbar" aria-valuenow="90" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2: Bootstrap -->
+              <div class="skill-deck-card" data-idx="2">
+                <div class="skill-deck-icon-wrap"><i class="bi bi-bootstrap-fill"></i></div>
+                <div class="skill-deck-body">
+                  <div class="skill-deck-top">
+                    <span class="skill-deck-name">Bootstrap 5</span>
+                    <span class="skill-level-chip">Expert</span>
+                  </div>
+                  <div class="skill-deck-pct">92%</div>
+                  <div class="progress skill-deck-progress">
+                    <div class="progress-bar" data-width="92%" role="progressbar" aria-valuenow="92" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 3: JavaScript -->
+              <div class="skill-deck-card" data-idx="3">
+                <div class="skill-deck-icon-wrap"><i class="bi bi-filetype-js"></i></div>
+                <div class="skill-deck-body">
+                  <div class="skill-deck-top">
+                    <span class="skill-deck-name">JavaScript</span>
+                    <span class="skill-level-chip">Advanced</span>
+                  </div>
+                  <div class="skill-deck-pct">85%</div>
+                  <div class="progress skill-deck-progress">
+                    <div class="progress-bar" data-width="85%" role="progressbar" aria-valuenow="85" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 4: MySQL -->
+              <div class="skill-deck-card" data-idx="4">
+                <div class="skill-deck-icon-wrap"><i class="bi bi-database-fill"></i></div>
+                <div class="skill-deck-body">
+                  <div class="skill-deck-top">
+                    <span class="skill-deck-name">MySQL</span>
+                    <span class="skill-level-chip">Advanced</span>
+                  </div>
+                  <div class="skill-deck-pct">80%</div>
+                  <div class="progress skill-deck-progress">
+                    <div class="progress-bar" data-width="80%" role="progressbar" aria-valuenow="80" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 5: Python -->
+              <div class="skill-deck-card" data-idx="5">
+                <div class="skill-deck-icon-wrap" style="color:var(--accent);"><i class="bi bi-filetype-py"></i></div>
+                <div class="skill-deck-body">
+                  <div class="skill-deck-top">
+                    <span class="skill-deck-name">Python</span>
+                    <span class="skill-level-chip skill-level-chip--mid">Intermediate</span>
+                  </div>
+                  <div class="skill-deck-pct" style="color:var(--accent);">75%</div>
+                  <div class="progress skill-deck-progress">
+                    <div class="progress-bar" data-width="75%" role="progressbar" aria-valuenow="75" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Controls -->
+            <div class="skill-deck-controls">
+              <button class="deck-nav-btn" id="deckPrev" aria-label="Previous skill"><i
+                  class="bi bi-chevron-left"></i></button>
+              <div class="deck-dots" id="deckDots"></div>
+              <button class="deck-nav-btn" id="deckNext" aria-label="Next skill"><i
+                  class="bi bi-chevron-right"></i></button>
+            </div>
           </div>
-          <div class="progress"><div class="progress-bar" data-width="95%" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div></div>
-        </div>
-        <div class="skill-progress-card reveal">
-          <div class="skill-label">
-            <span class="skill-name"><i class="bi bi-filetype-css"></i> CSS3</span>
-            <span class="skill-pct">90%</span>
-          </div>
-          <div class="progress"><div class="progress-bar" data-width="90%" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
-        </div>
-        <div class="skill-progress-card reveal">
-          <div class="skill-label">
-            <span class="skill-name"><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</span>
-            <span class="skill-pct">92%</span>
-          </div>
-          <div class="progress"><div class="progress-bar" data-width="92%" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div></div>
-        </div>
-        <div class="skill-progress-card reveal">
-          <div class="skill-label">
-            <span class="skill-name"><i class="bi bi-filetype-js"></i> JavaScript</span>
-            <span class="skill-pct">85%</span>
-          </div>
-          <div class="progress"><div class="progress-bar" data-width="85%" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div>
-        </div>
-        <div class="skill-progress-card reveal">
-          <div class="skill-label">
-            <span class="skill-name"><i class="bi bi-database-fill"></i> MySQL</span>
-            <span class="skill-pct">80%</span>
-          </div>
-          <div class="progress"><div class="progress-bar" data-width="80%" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div></div>
-        </div>
-        <div class="skill-progress-card reveal">
-          <div class="skill-label">
-            <span class="skill-name"><i class="bi bi-filetype-py"></i> Python</span>
-            <span class="skill-pct">75%</span>
-          </div>
-          <div class="progress"><div class="progress-bar" data-width="75%" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div></div>
         </div>
       </div>
 
-      <!-- Soft Skills -->
-      <div class="col-lg-6">
-        <h5 class="fw-bold mb-4" style="font-family:'Poppins',sans-serif;"><i class="bi bi-people-fill me-2" style="color:var(--secondary);"></i>Soft Skills</h5>
-        <div class="row g-3">
-          <div class="col-6 reveal">
-            <div class="soft-skill-card">
-              <div class="soft-skill-icon"><i class="bi bi-chat-dots-fill"></i></div>
-              <h6>Communication</h6>
-              <p>Clear and concise articulation of technical ideas</p>
+      <!-- Soft Skills Row -->
+      <div class="mt-5 pt-5 reveal">
+        <h5 class="skill-title2" style="font-family:'Poppins',sans-serif;">
+          <i class="bi bi-people-fill me-2" style="color:var(--secondary);"></i>Soft Skills
+        </h5>
+
+        <div class="soft-skills-container">
+          <!-- Card 0: Communication -->
+          <div class="soft-skill-card-modern soft-skill-card-modern--green" style="--tilt:-2.5deg; --i:0;">
+            <div class="soft-skill-card-icon-wrap"><i class="bi bi-chat-dots-fill"></i></div>
+            <div class="soft-skill-card-body">
+              <h4 class="soft-skill-card-title">Communication</h4>
+              <p class="soft-skill-card-desc">Clear and concise articulation of technical ideas and concepts</p>
             </div>
           </div>
-          <div class="col-6 reveal">
-            <div class="soft-skill-card">
-              <div class="soft-skill-icon"><i class="bi bi-lightbulb-fill"></i></div>
-              <h6>Problem Solving</h6>
-              <p>Analytical approach to debugging complex issues</p>
+
+          <!-- Card 1: Problem Solving -->
+          <div class="soft-skill-card-modern soft-skill-card-modern--blue" style="--tilt:2.5deg; --i:1;">
+            <div class="soft-skill-icon-wrap"><i class="bi bi-lightbulb-fill"></i></div>
+            <div class="soft-skill-card-body">
+              <h4 class="soft-skill-card-title">Problem Solving</h4>
+              <p class="soft-skill-card-desc">Analytical approach to debugging complex issues independently</p>
             </div>
           </div>
-          <div class="col-6 reveal">
-            <div class="soft-skill-card">
-              <div class="soft-skill-icon"><i class="bi bi-people-fill"></i></div>
-              <h6>Teamwork</h6>
-              <p>Collaborative spirit in agile environments</p>
+
+          <!-- Card 2: Teamwork -->
+          <div class="soft-skill-card-modern soft-skill-card-modern--red" style="--tilt:-2deg; --i:2;">
+            <div class="soft-skill-icon-wrap"><i class="bi bi-people-fill"></i></div>
+            <div class="soft-skill-card-body">
+              <h4 class="soft-skill-card-title">Teamwork</h4>
+              <p class="soft-skill-card-desc">Collaborative spirit in cross-functional agile development environments
+              </p>
             </div>
           </div>
-          <div class="col-6 reveal">
-            <div class="soft-skill-card">
-              <div class="soft-skill-icon"><i class="bi bi-arrow-up-circle-fill"></i></div>
-              <h6>Quick Learning</h6>
-              <p>Rapidly adapts to new tools and frameworks</p>
+
+          <!-- Card 3: Quick Learning -->
+          <div class="soft-skill-card-modern soft-skill-card-modern--purple" style="--tilt:2deg; --i:3;">
+            <div class="soft-skill-icon-wrap"><i class="bi bi-arrow-up-circle-fill"></i></div>
+            <div class="soft-skill-card-body">
+              <h4 class="soft-skill-card-title">Quick Learning</h4>
+              <p class="soft-skill-card-desc">Rapidly adapts to new design principles, tools, and technical frameworks
+              </p>
             </div>
           </div>
-          <div class="col-12 reveal">
-            <div class="soft-skill-card">
-              <div class="soft-skill-icon"><i class="bi bi-clock-fill"></i></div>
-              <h6>Time Management</h6>
-              <p>Consistent delivery on deadlines using structured planning and prioritization</p>
+
+          <!-- Card 4: Time Management -->
+          <div class="soft-skill-card-modern soft-skill-card-modern--teal" style="--tilt:-2.5deg; --i:4;">
+            <div class="soft-skill-icon-wrap"><i class="bi bi-clock-fill"></i></div>
+            <div class="soft-skill-card-body">
+              <h4 class="soft-skill-card-title">Time Management</h4>
+              <p class="soft-skill-card-desc">Consistent delivery on milestones using structured estimation and task
+                prioritization</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     EDUCATION TIMELINE
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+     EDUCATION SECTION – Modern Bento Grid
 ═══════════════════════════════════════════════════════════ -->
-<section id="education" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">03. education</p>
-      <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Academic milestones that shaped my technical foundation.</p>
+  <section id="education" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+        <!--<p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">03. education</p>-->
+        <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Academic milestones that shaped my technical foundation.</p>
+      </div>
+
+      <div class="edu-bento mt-5">
+
+        <!-- Card 1 – B.E (large featured card) -->
+        <div class="edu-card edu-card--featured reveal">
+          <div class="edu-number">01</div>
+          <div class="edu-content">
+            <div class="edu-meta">
+              <span class="edu-badge edu-badge--degree"><i class="bi bi-mortarboard-fill me-1"></i>Bachelor's
+                Degree</span>
+              <span class="edu-year">2023 – 2027</span>
+            </div>
+            <h3 class="edu-title">B.E – Computer Science Engineering</h3>
+            <p class="edu-institution"><i class="bi bi-building me-2"></i>Thanthai Periyar Government Institute of
+              Technology (TPGIT)
+            </p>
+            <p class="edu-desc">Comprehensive 4-year program covering Data Structures, DBMS, Web Technologies, Operating
+              Systems, Computer Networks, and Software Engineering.</p>
+            <div class="edu-chips">
+              <span>CGPA 7.3/10</span>
+              <span>DBMS</span>
+              <span>Web Tech</span>
+              <span>OS</span>
+              <span>CN</span>
+            </div>
+          </div>
+          <div class="edu-glow"></div>
+        </div>
+
+        <!-- Card 2 – Diploma -->
+        <div class="edu-card reveal">
+          <div class="edu-number">02</div>
+          <div class="edu-content">
+            <div class="edu-meta">
+              <span class="edu-badge edu-badge--diploma"><i class="bi bi-journal-bookmark-fill me-1"></i>Diploma</span>
+              <span class="edu-year">2017 – 2019</span>
+            </div>
+            <h4 class="edu-title">Diploma – Civil Engineering</h4>
+            <p class="edu-institution"><i class="bi bi-building me-2"></i>Swamy Abedhanandha Polytechnic College,
+              Thellar, Thiruvannamalai District-604406</p>
+            <p class="edu-desc">Hands-on technical training in AutoCAD, project planning, structural drawing, and
+              engineering mathematics with 91% aggregate.</p>
+            <div class="edu-chips">
+              <span>91%</span>
+              <span>AutoCAD</span>
+              <span>Structural</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 – Bootcamp -->
+        <div class="edu-card reveal">
+          <div class="edu-number">03</div>
+          <div class="edu-content">
+            <div class="edu-meta">
+              <span class="edu-badge edu-badge--cert"><i class="bi bi-award-fill me-1"></i>Bootcamp</span>
+              <span class="edu-year">2024</span>
+            </div>
+            <h4 class="edu-title">Full Stack Web Dev Bootcamp</h4>
+            <p class="edu-institution"><i class="bi bi-play-circle-fill me-2"></i>Udemy – Online</p>
+            <p class="edu-desc">81 hours of intensive, project-based learning covering HTML, CSS, Bootstrap, JavaScript,
+              Python, and MySQL from fundamentals to deployment.</p>
+            <div class="edu-chips">
+              <span>81 hrs</span>
+              <span>HTML/CSS</span>
+              <span>Python</span>
+              <span>MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 – Login 360 -->
+        <div class="edu-card reveal">
+          <div class="edu-number">04</div>
+          <div class="edu-content">
+            <div class="edu-meta">
+              <span class="edu-badge edu-badge--cert"><i class="bi bi-patch-check-fill me-1"></i>Specialization</span>
+              <span class="edu-year">Oct 2023 to Feb 2024</span>
+            </div>
+            <h4 class="edu-title">Java with Springboot, MySQL</h4>
+            <p class="edu-institution"><i class="bi bi-globe me-2"></i>Login 360 – Chennai</p>
+            <p class="edu-desc">5-course specialization covering Java, data structures, database access with
+              MySQL, JDBC Connection and Springboot. Fully verified certificate.</p>
+            <div class="edu-chips">
+              <span>5 Courses</span>
+              <span>Java</span>
+              <span>SQL</span>
+              <span>APIs</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <div class="timeline mt-5">
+  </section>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-year">2020 – 2024</div>
-          <h5>B.E – Computer Science Engineering</h5>
-          <h6>Visvesvaraya Technological University (VTU)</h6>
-          <p>CGPA: 8.6 / 10. Core subjects: Data Structures, DBMS, Web Technologies, Operating Systems, CN.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-year">2017 – 2020</div>
-          <h5>Diploma – Civil Engineering</h5>
-          <h6>Government Polytechnic College, Bangalore</h6>
-          <p>Percentage: 78%. Gained exposure to AutoCAD, project planning, and technical drawing.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-year">2024</div>
-          <h5>Full Stack Web Development Bootcamp</h5>
-          <h6>Udemy – Online Certification</h6>
-          <p>81 hours of project-based learning covering HTML, CSS, Bootstrap, JS, Python, and MySQL.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-year">2023</div>
-          <h5>Python for Everybody Specialization</h5>
-          <h6>Coursera – University of Michigan</h6>
-          <p>5-course series covering Python basics, data structures, database access, and web scraping.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      EXPERIENCE SECTION
 ═══════════════════════════════════════════════════════════ -->
-<section id="experience" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">04. work_experience</p>
-      <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Professional roles that have sharpened my real-world development skills.</p>
-    </div>
-    <div class="row g-4 mt-2">
-
-      <div class="col-lg-6 reveal">
-        <div class="exp-card">
-          <div class="exp-card-header">
-            <div class="company-logo"><i class="bi bi-building"></i></div>
-            <div>
-              <h5>Junior Web Developer</h5>
-              <div class="company">TechSoft Solutions Pvt. Ltd.</div>
-            </div>
-          </div>
-          <span class="exp-badge"><i class="bi bi-calendar3 me-1"></i>Jan 2024 – Present</span>
-          <ul>
-            <li>Developed responsive UI components with Bootstrap 5 and Vanilla JS.</li>
-            <li>Optimized MySQL queries reducing page load time by 35%.</li>
-            <li>Collaborated with the design team to implement pixel-perfect layouts.</li>
-            <li>Maintained and enhanced legacy PHP-MySQL web applications.</li>
-          </ul>
-          <div class="exp-tech">
-            <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span>
-            <span class="tech-tag">Bootstrap</span><span class="tech-tag">JavaScript</span>
-            <span class="tech-tag">MySQL</span>
-          </div>
-        </div>
+  <section id="experience" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+        <!--<p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">04. work_experience</p>-->
+        <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Professional roles that have sharpened my real-world development skills.</p>
       </div>
+      <div class="row g-4 mt-2">
 
-      <div class="col-lg-6 reveal">
-        <div class="exp-card">
-          <div class="exp-card-header">
-            <div class="company-logo" style="background:linear-gradient(135deg,#FF6584,#C44569);"><i class="bi bi-pc-display"></i></div>
-            <div>
-              <h5>Web Development Intern</h5>
-              <div class="company">DigitalMinds Agency</div>
+        <div class="col-lg-6 reveal">
+          <div class="exp-card">
+            <div class="exp-card-header">
+              <div class="company-logo"><i class="bi bi-building"></i></div>
+              <div>
+                <h5>Junior Web Developer</h5>
+                <div class="company">TechSoft Solutions Pvt. Ltd.</div>
+              </div>
             </div>
-          </div>
-          <span class="exp-badge" style="background:rgba(255,101,132,.1);color:var(--secondary);border-color:rgba(255,101,132,.2);"><i class="bi bi-calendar3 me-1"></i>Jun 2023 – Dec 2023</span>
-          <ul>
-            <li>Built 5 responsive landing pages from Figma mockups.</li>
-            <li>Integrated third-party APIs (Google Maps, EmailJS).</li>
-            <li>Wrote Python scripts to automate data migration tasks.</li>
-            <li>Participated in code reviews and sprint planning sessions.</li>
-          </ul>
-          <div class="exp-tech">
-            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
-            <span class="tech-tag">JavaScript</span><span class="tech-tag">Python</span>
-            <span class="tech-tag">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     PROJECTS SECTION
-═══════════════════════════════════════════════════════════ -->
-<section id="projects" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">05. projects</p>
-      <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">A selection of projects I have built from scratch.</p>
-    </div>
-
-    <!-- Filter Tabs -->
-    <div class="filter-tabs reveal">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="frontend">Frontend</button>
-      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-      <button class="filter-btn" data-filter="python">Python</button>
-    </div>
-
-    <div class="row g-4">
-
-      <!-- Project 1 -->
-      <div class="col-md-6 col-lg-4 project-item reveal" data-category="fullstack">
-        <div class="project-card">
-          <div class="project-thumb">
-            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="200" fill="#0D0E1A"/>
-              <rect x="0" y="0" width="400" height="200" fill="url(#p1g)"/>
-              <defs><linearGradient id="p1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6C63FF" stop-opacity=".2"/><stop offset="100%" stop-color="#FF6584" stop-opacity=".1"/></linearGradient></defs>
-              <rect x="20" y="25" width="360" height="30" rx="6" fill="#1A1B35"/>
-              <rect x="30" y="33" width="80" height="14" rx="4" fill="#6C63FF" opacity=".7"/>
-              <rect x="280" y="33" width="50" height="14" rx="4" fill="#FF6584" opacity=".6"/>
-              <rect x="20" y="70" width="170" height="110" rx="8" fill="#14162A"/>
-              <rect x="30" y="80" width="150" height="90" rx="4" fill="#1A1B35"/>
-              <rect x="35" y="88" width="60" height="60" rx="4" fill="#6C63FF" opacity=".5"/>
-              <rect x="105" y="88" width="70" height="10" rx="2" fill="#E8EAFF" opacity=".5"/>
-              <rect x="105" y="104" width="50" height="8" rx="2" fill="#9395B4" opacity=".5"/>
-              <rect x="200" y="70" width="180" height="50" rx="8" fill="#14162A"/>
-              <rect x="210" y="80" width="160" height="30" rx="4" fill="#1A1B35"/>
-              <rect x="220" y="88" width="40" height="14" rx="2" fill="#43E6B5" opacity=".6"/>
-              <rect x="270" y="88" width="40" height="14" rx="2" fill="#FF6584" opacity=".6"/>
-              <rect x="200" y="130" width="180" height="50" rx="8" fill="#14162A"/>
-              <text x="200" y="165" text-anchor="middle" fill="#9395B4" font-size="12" font-family="sans-serif">E-Commerce Platform</text>
-            </svg>
-            <div class="project-overlay">
-              <a href="https://github.com/" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-              <a href="#" target="_blank" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
-            </div>
-          </div>
-          <div class="project-body">
-            <h5>ShopEase – E-Commerce Platform</h5>
-            <p>Full-featured online store with product listings, cart, MySQL backend, and Bootstrap 5 responsive UI.</p>
+            <span class="exp-badge"><i class="bi bi-calendar3 me-1"></i>Jan 2024 – Present</span>
+            <ul>
+              <li>Developed responsive UI components with Bootstrap 5 and Vanilla JS.</li>
+              <li>Optimized MySQL queries reducing page load time by 35%.</li>
+              <li>Collaborated with the design team to implement pixel-perfect layouts.</li>
+              <li>Maintained and enhanced legacy PHP-MySQL web applications.</li>
+            </ul>
             <div class="exp-tech">
-              <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
+              <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span>
               <span class="tech-tag">Bootstrap</span><span class="tech-tag">JavaScript</span>
-              <span class="tech-tag">MySQL</span><span class="tech-tag">Python</span>
+              <span class="tech-tag">MySQL</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Project 2 -->
-      <div class="col-md-6 col-lg-4 project-item reveal" data-category="frontend">
-        <div class="project-card">
-          <div class="project-thumb">
-            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="200" fill="#0D0E1A"/>
-              <defs><linearGradient id="p2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6" stop-opacity=".25"/><stop offset="100%" stop-color="#43E6B5" stop-opacity=".1"/></linearGradient></defs>
-              <rect width="400" height="200" fill="url(#p2g)"/>
-              <rect x="20" y="20" width="100" height="160" rx="8" fill="#14162A"/>
-              <rect x="30" y="30" width="80" height="12" rx="3" fill="#8B5CF6" opacity=".7"/>
-              <rect x="30" y="50" width="80" height="30" rx="4" fill="#1A1B35"/>
-              <rect x="30" y="88" width="80" height="30" rx="4" fill="#1A1B35"/>
-              <rect x="30" y="126" width="80" height="30" rx="4" fill="#1A1B35"/>
-              <rect x="130" y="20" width="120" height="75" rx="8" fill="#14162A"/>
-              <rect x="140" y="30" width="100" height="55" rx="4" fill="#1A1B35"/>
-              <rect x="150" y="38" width="60" height="8" rx="2" fill="#43E6B5" opacity=".6"/>
-              <rect x="150" y="52" width="40" height="6" rx="2" fill="#9395B4" opacity=".5"/>
-              <rect x="150" y="64" width="80" height="14" rx="3" fill="#FF6584" opacity=".4"/>
-              <rect x="260" y="20" width="120" height="75" rx="8" fill="#14162A"/>
-              <rect x="270" y="30" width="100" height="55" rx="4" fill="#1A1B35"/>
-              <rect x="280" y="38" width="60" height="8" rx="2" fill="#6C63FF" opacity=".6"/>
-              <rect x="280" y="52" width="40" height="6" rx="2" fill="#9395B4" opacity=".5"/>
-              <rect x="130" y="105" width="250" height="75" rx="8" fill="#14162A"/>
-              <text x="255" y="148" text-anchor="middle" fill="#9395B4" font-size="11" font-family="sans-serif">Task Manager App</text>
-            </svg>
-            <div class="project-overlay">
-              <a href="https://github.com/" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-              <a href="#" target="_blank" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+        <div class="col-lg-6 reveal">
+          <div class="exp-card">
+            <div class="exp-card-header">
+              <div class="company-logo" style="background:linear-gradient(135deg,#FF6584,#C44569);"><i
+                  class="bi bi-pc-display"></i></div>
+              <div>
+                <h5>Web Development Intern</h5>
+                <div class="company">DigitalMinds Agency</div>
+              </div>
             </div>
-          </div>
-          <div class="project-body">
-            <h5>TaskFlow – Kanban Task Manager</h5>
-            <p>Drag-and-drop Kanban board with local persistence, priority labels, and smooth CSS animations.</p>
-            <div class="exp-tech">
-              <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
-              <span class="tech-tag">Bootstrap</span><span class="tech-tag">JavaScript</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="col-md-6 col-lg-4 project-item reveal" data-category="python">
-        <div class="project-card">
-          <div class="project-thumb">
-            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="200" fill="#0D0E1A"/>
-              <defs>
-                <linearGradient id="p3g" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1A4A8A" stop-opacity=".5"/>
-                  <stop offset="100%" stop-color="#0D0E1A" stop-opacity="1"/>
-                </linearGradient>
-                <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1A4A8A"/>
-                  <stop offset="100%" stop-color="#2E7D9E"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="130" fill="url(#skyg)"/>
-              <rect y="130" width="400" height="70" fill="#0D0E1A"/>
-              <circle cx="80" cy="50" r="35" fill="#FDB813" opacity=".9"/>
-              <rect x="20" y="115" width="100" height="70" rx="8" fill="#14162A"/>
-              <rect x="30" y="125" width="80" height="50" rx="4" fill="#1A1B35"/>
-              <text x="70" y="158" text-anchor="middle" fill="#43E6B5" font-size="18" font-family="sans-serif">22°</text>
-              <rect x="135" y="115" width="120" height="70" rx="8" fill="#14162A"/>
-              <rect x="145" y="125" width="100" height="50" rx="4" fill="#1A1B35"/>
-              <text x="195" y="155" text-anchor="middle" fill="#9395B4" font-size="10" font-family="sans-serif">Humidity: 68%</text>
-              <text x="195" y="172" text-anchor="middle" fill="#9395B4" font-size="10" font-family="sans-serif">Wind: 12 km/h</text>
-              <rect x="270" y="115" width="110" height="70" rx="8" fill="#14162A"/>
-              <rect x="280" y="125" width="90" height="50" rx="4" fill="#1A1B35"/>
-              <text x="325" y="158" text-anchor="middle" fill="#FF6584" font-size="11" font-family="sans-serif">Weather App</text>
-            </svg>
-            <div class="project-overlay">
-              <a href="https://github.com/" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-            </div>
-          </div>
-          <div class="project-body">
-            <h5>SkyWatch – Weather Forecast App</h5>
-            <p>Fetches real-time weather data via OpenWeatherMap API with a glassmorphism UI and 5-day forecast.</p>
+            <span class="exp-badge"
+              style="background:rgba(255,101,132,.1);color:var(--secondary);border-color:rgba(255,101,132,.2);"><i
+                class="bi bi-calendar3 me-1"></i>Jun 2023 – Dec 2023</span>
+            <ul>
+              <li>Built 5 responsive landing pages from Figma mockups.</li>
+              <li>Integrated third-party APIs (Google Maps, EmailJS).</li>
+              <li>Wrote Python scripts to automate data migration tasks.</li>
+              <li>Participated in code reviews and sprint planning sessions.</li>
+            </ul>
             <div class="exp-tech">
               <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
               <span class="tech-tag">JavaScript</span><span class="tech-tag">Python</span>
+              <span class="tech-tag">MySQL</span>
             </div>
           </div>
         </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+     PROJECTS SECTION
+═══════════════════════════════════════════════════════════ -->
+  <section id="projects" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+        <!--<p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">05. projects</p>-->
+        <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">A selection of projects I have built from scratch.</p>
       </div>
 
-    </div>
-  </div>
-</section>
+      <!-- Filter Tabs -->
+      <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="frontend">Frontend</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+      </div>
 
-<!-- ═══════════════════════════════════════════════════════════
+      <div class="row g-4">
+
+        <!-- Project 1 -->
+        <div class="col-md-6 col-lg-4 project-item reveal" data-category="fullstack">
+          <div class="project-card">
+            <div class="project-thumb">
+              <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="200" fill="#0D0E1A" />
+                <rect x="0" y="0" width="400" height="200" fill="url(#p1g)" />
+                <defs>
+                  <linearGradient id="p1g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6C63FF" stop-opacity=".2" />
+                    <stop offset="100%" stop-color="#FF6584" stop-opacity=".1" />
+                  </linearGradient>
+                </defs>
+                <rect x="20" y="25" width="360" height="30" rx="6" fill="#1A1B35" />
+                <rect x="30" y="33" width="80" height="14" rx="4" fill="#6C63FF" opacity=".7" />
+                <rect x="280" y="33" width="50" height="14" rx="4" fill="#FF6584" opacity=".6" />
+                <rect x="20" y="70" width="170" height="110" rx="8" fill="#14162A" />
+                <rect x="30" y="80" width="150" height="90" rx="4" fill="#1A1B35" />
+                <rect x="35" y="88" width="60" height="60" rx="4" fill="#6C63FF" opacity=".5" />
+                <rect x="105" y="88" width="70" height="10" rx="2" fill="#E8EAFF" opacity=".5" />
+                <rect x="105" y="104" width="50" height="8" rx="2" fill="#9395B4" opacity=".5" />
+                <rect x="200" y="70" width="180" height="50" rx="8" fill="#14162A" />
+                <rect x="210" y="80" width="160" height="30" rx="4" fill="#1A1B35" />
+                <rect x="220" y="88" width="40" height="14" rx="2" fill="#43E6B5" opacity=".6" />
+                <rect x="270" y="88" width="40" height="14" rx="2" fill="#FF6584" opacity=".6" />
+                <rect x="200" y="130" width="180" height="50" rx="8" fill="#14162A" />
+                <text x="200" y="165" text-anchor="middle" fill="#9395B4" font-size="12"
+                  font-family="sans-serif">E-Commerce Platform</text>
+              </svg>
+              <div class="project-overlay">
+                <a href="https://github.com/" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+                <a href="#" target="_blank" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h5>ShopEase – E-Commerce Platform</h5>
+              <p>Full-featured online store with product listings, cart, MySQL backend, and Bootstrap 5 responsive UI.
+              </p>
+              <div class="exp-tech">
+                <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
+                <span class="tech-tag">Bootstrap</span><span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">MySQL</span><span class="tech-tag">Python</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="col-md-6 col-lg-4 project-item reveal" data-category="frontend">
+          <div class="project-card">
+            <div class="project-thumb">
+              <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="200" fill="#0D0E1A" />
+                <defs>
+                  <linearGradient id="p2g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#8B5CF6" stop-opacity=".25" />
+                    <stop offset="100%" stop-color="#43E6B5" stop-opacity=".1" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#p2g)" />
+                <rect x="20" y="20" width="100" height="160" rx="8" fill="#14162A" />
+                <rect x="30" y="30" width="80" height="12" rx="3" fill="#8B5CF6" opacity=".7" />
+                <rect x="30" y="50" width="80" height="30" rx="4" fill="#1A1B35" />
+                <rect x="30" y="88" width="80" height="30" rx="4" fill="#1A1B35" />
+                <rect x="30" y="126" width="80" height="30" rx="4" fill="#1A1B35" />
+                <rect x="130" y="20" width="120" height="75" rx="8" fill="#14162A" />
+                <rect x="140" y="30" width="100" height="55" rx="4" fill="#1A1B35" />
+                <rect x="150" y="38" width="60" height="8" rx="2" fill="#43E6B5" opacity=".6" />
+                <rect x="150" y="52" width="40" height="6" rx="2" fill="#9395B4" opacity=".5" />
+                <rect x="150" y="64" width="80" height="14" rx="3" fill="#FF6584" opacity=".4" />
+                <rect x="260" y="20" width="120" height="75" rx="8" fill="#14162A" />
+                <rect x="270" y="30" width="100" height="55" rx="4" fill="#1A1B35" />
+                <rect x="280" y="38" width="60" height="8" rx="2" fill="#6C63FF" opacity=".6" />
+                <rect x="280" y="52" width="40" height="6" rx="2" fill="#9395B4" opacity=".5" />
+                <rect x="130" y="105" width="250" height="75" rx="8" fill="#14162A" />
+                <text x="255" y="148" text-anchor="middle" fill="#9395B4" font-size="11" font-family="sans-serif">Task
+                  Manager App</text>
+              </svg>
+              <div class="project-overlay">
+                <a href="https://github.com/" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+                <a href="#" target="_blank" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h5>TaskFlow – Kanban Task Manager</h5>
+              <p>Drag-and-drop Kanban board with local persistence, priority labels, and smooth CSS animations.</p>
+              <div class="exp-tech">
+                <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
+                <span class="tech-tag">Bootstrap</span><span class="tech-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="col-md-6 col-lg-4 project-item reveal" data-category="python">
+          <div class="project-card">
+            <div class="project-thumb">
+              <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="200" fill="#0D0E1A" />
+                <defs>
+                  <linearGradient id="p3g" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1A4A8A" stop-opacity=".5" />
+                    <stop offset="100%" stop-color="#0D0E1A" stop-opacity="1" />
+                  </linearGradient>
+                  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1A4A8A" />
+                    <stop offset="100%" stop-color="#2E7D9E" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="130" fill="url(#skyg)" />
+                <rect y="130" width="400" height="70" fill="#0D0E1A" />
+                <circle cx="80" cy="50" r="35" fill="#FDB813" opacity=".9" />
+                <rect x="20" y="115" width="100" height="70" rx="8" fill="#14162A" />
+                <rect x="30" y="125" width="80" height="50" rx="4" fill="#1A1B35" />
+                <text x="70" y="158" text-anchor="middle" fill="#43E6B5" font-size="18"
+                  font-family="sans-serif">22°</text>
+                <rect x="135" y="115" width="120" height="70" rx="8" fill="#14162A" />
+                <rect x="145" y="125" width="100" height="50" rx="4" fill="#1A1B35" />
+                <text x="195" y="155" text-anchor="middle" fill="#9395B4" font-size="10"
+                  font-family="sans-serif">Humidity: 68%</text>
+                <text x="195" y="172" text-anchor="middle" fill="#9395B4" font-size="10" font-family="sans-serif">Wind:
+                  12 km/h</text>
+                <rect x="270" y="115" width="110" height="70" rx="8" fill="#14162A" />
+                <rect x="280" y="125" width="90" height="50" rx="4" fill="#1A1B35" />
+                <text x="325" y="158" text-anchor="middle" fill="#FF6584" font-size="11"
+                  font-family="sans-serif">Weather App</text>
+              </svg>
+              <div class="project-overlay">
+                <a href="https://github.com/" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h5>SkyWatch – Weather Forecast App</h5>
+              <p>Fetches real-time weather data via OpenWeatherMap API with a glassmorphism UI and 5-day forecast.</p>
+              <div class="exp-tech">
+                <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span><span class="tech-tag">Python</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
      CERTIFICATIONS
 ═══════════════════════════════════════════════════════════ -->
-<section id="certifications" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">06. certifications</p>
-      <h2 class="section-title">My <span class="gradient-text">Certifications</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Verified credentials that demonstrate my commitment to continuous learning.</p>
+  <section id="certifications" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+        <!-- <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">06. certifications</p>-->
+        <h2 class="section-title">My <span class="gradient-text">Certifications</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Verified credentials that demonstrate my commitment to continuous learning.</p>
+      </div>
+      <div class="row g-4 mt-2">
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
+            <h5>Java with Springboot, MySQL</h5>
+            <div class="cert-org">Login 360</div>
+            <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: February 2024</div>
+            <a href="images/Java Certificate from Login360.pdf" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-patch-check-fill"></i></div>
+            <h5>JavaScript Algorithms & Data Structures</h5>
+            <div class="cert-org">freeCodeCamp</div>
+            <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: June 2024</div>
+            <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-star-fill"></i></div>
+            <h5>Python for Everybody Specialization</h5>
+            <div class="cert-org">Coursera – University of Michigan</div>
+            <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: September 2023</div>
+            <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-database-fill-check"></i></div>
+            <h5>MySQL – Database Design & SQL</h5>
+            <div class="cert-org">Udemy</div>
+            <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: January 2024</div>
+            <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-bootstrap-fill"></i></div>
+            <h5>Bootstrap 5 Complete Course</h5>
+            <div class="cert-org">Udemy</div>
+            <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: April 2024</div>
+            <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-cloud-check-fill"></i></div>
+            <h5>Git & GitHub – Version Control</h5>
+            <div class="cert-org">GitHub Learning Lab</div>
+            <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: February 2024</div>
+            <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <div class="row g-4 mt-2">
+  </section>
 
-      <div class="col-md-6 col-lg-4 reveal">
-        <div class="cert-card">
-          <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
-          <h5>Responsive Web Design</h5>
-          <div class="cert-org">freeCodeCamp</div>
-          <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: March 2024</div>
-          <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4 reveal">
-        <div class="cert-card">
-          <div class="cert-icon"><i class="bi bi-patch-check-fill"></i></div>
-          <h5>JavaScript Algorithms & Data Structures</h5>
-          <div class="cert-org">freeCodeCamp</div>
-          <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: June 2024</div>
-          <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4 reveal">
-        <div class="cert-card">
-          <div class="cert-icon"><i class="bi bi-star-fill"></i></div>
-          <h5>Python for Everybody Specialization</h5>
-          <div class="cert-org">Coursera – University of Michigan</div>
-          <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: September 2023</div>
-          <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4 reveal">
-        <div class="cert-card">
-          <div class="cert-icon"><i class="bi bi-database-fill-check"></i></div>
-          <h5>MySQL – Database Design & SQL</h5>
-          <div class="cert-org">Udemy</div>
-          <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: January 2024</div>
-          <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4 reveal">
-        <div class="cert-card">
-          <div class="cert-icon"><i class="bi bi-bootstrap-fill"></i></div>
-          <h5>Bootstrap 5 Complete Course</h5>
-          <div class="cert-org">Udemy</div>
-          <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: April 2024</div>
-          <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4 reveal">
-        <div class="cert-card">
-          <div class="cert-icon"><i class="bi bi-cloud-check-fill"></i></div>
-          <h5>Git & GitHub – Version Control</h5>
-          <div class="cert-org">GitHub Learning Lab</div>
-          <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>Completed: February 2024</div>
-          <a href="#" class="btn-cert"><i class="bi bi-eye-fill"></i> View Certificate</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      RESUME SECTION
 ═══════════════════════════════════════════════════════════ -->
-<section id="resume" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">07. resume</p>
-      <h2 class="section-title">My <span class="gradient-text">Resume</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">A snapshot of my professional background. Download the full version below.</p>
-    </div>
-    <div class="row justify-content-center mt-4">
-      <div class="col-lg-8 reveal">
-        <div class="resume-preview">
+  <section id="resume" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+       <!-- <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">07. resume</p>-->
+        <h2 class="section-title">My <span class="gradient-text">Resume</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">A snapshot of my professional background. Download the full version below.</p>
+      </div>
+      <div class="row justify-content-center mt-4">
+        <div class="col-lg-8 reveal">
+          <div class="resume-preview">
 
-          <div style="border-bottom:1px solid var(--border-color); padding-bottom:1.5rem; margin-bottom:1.5rem;">
-            <h3 style="font-family:'Poppins',sans-serif; font-weight:800;" class="gradient-text">Alex Morgan</h3>
-            <p style="color:var(--text-secondary); font-size:.9rem; margin:0;">
-              <i class="bi bi-envelope me-2"></i>alex@example.com &nbsp;|&nbsp;
-              <i class="bi bi-telephone me-2"></i>+91 98765 43210 &nbsp;|&nbsp;
-              <i class="bi bi-geo-alt me-2"></i>Bangalore, India &nbsp;|&nbsp;
-              <i class="bi bi-github me-2"></i>github.com/alexmorgan
+            <div style="border-bottom:1px solid var(--border-color); padding-bottom:1.5rem; margin-bottom:1.5rem;">
+              <h3 style="font-family:'Poppins',sans-serif; font-weight:800;" class="gradient-text">Gokulraj L</h3>
+              <p style="color:var(--text-secondary); font-size:.9rem; margin:0;">
+                <i class="bi bi-envelope me-2"></i>lr.gokulraj@gmail.com &nbsp;|&nbsp;
+                <i class="bi bi-telephone me-2"></i>+91 73976 90753 &nbsp;|&nbsp;
+                <i class="bi bi-geo-alt me-2"></i>Chokkanathanputhur, Rajapalayam Taluk, Virudhunagar District, Tamil Nadu, India. Pin code: 626121 &nbsp;|&nbsp;
+                <i class="bi bi-github me-2"></i>github.com/alexmorgan
+              </p>
+            </div>
+
+            <h6
+              style="color:var(--primary-light); text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; margin-bottom:1rem;">
+              Experience</h6>
+            <div class="resume-item">
+              <div class="resume-dot"></div>
+              <div>
+                <h6>Junior Web Developer – TechSoft Solutions</h6>
+                <p>Jan 2024 – Present &nbsp;|&nbsp; Developed responsive UIs, optimized MySQL queries, maintained
+                  full-stack web apps.</p>
+              </div>
+            </div>
+            <div class="resume-item">
+              <div class="resume-dot"></div>
+              <div>
+                <h6>Web Development Intern – DigitalMinds Agency</h6>
+                <p>Jun 2023 – Dec 2023 &nbsp;|&nbsp; Built 5 landing pages, integrated APIs, automated data tasks with
+                  Python scripts.</p>
+              </div>
+            </div>
+
+            <h6
+              style="color:var(--primary-light); text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; margin-bottom:1rem; margin-top:1.5rem;">
+              Education</h6>
+            <div class="resume-item">
+              <div class="resume-dot"></div>
+              <div>
+                <h6>B.E Computer Science Engineering – TPGIT</h6>
+                <p>2023 – 2027 &nbsp;|&nbsp; CGPA: 7.3 / 10</p>
+              </div>
+            </div>
+            <div class="resume-item">
+              <div class="resume-dot"></div>
+              <div>
+                <h6>Diploma in Civil Engineering – Swamy Abedhanandha Polytechnic College</h6>
+                <p>2017 – 2019 &nbsp;|&nbsp; 91%</p>
+              </div>
+            </div>
+
+            <h6
+              style="color:var(--primary-light); text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; margin-bottom:1rem; margin-top:1.5rem;">
+              Skills</h6>
+            <p style="color:var(--text-secondary); font-size:.88rem;">
+              HTML5 &bull; CSS3 &bull; Bootstrap 5 &bull; JavaScript &bull; MySQL &bull; Python &bull; Git &bull; GitHub
             </p>
-          </div>
 
-          <h6 style="color:var(--primary-light); text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; margin-bottom:1rem;">Experience</h6>
-          <div class="resume-item">
-            <div class="resume-dot"></div>
-            <div>
-              <h6>Junior Web Developer – TechSoft Solutions</h6>
-              <p>Jan 2024 – Present &nbsp;|&nbsp; Developed responsive UIs, optimized MySQL queries, maintained full-stack web apps.</p>
-            </div>
           </div>
-          <div class="resume-item">
-            <div class="resume-dot"></div>
-            <div>
-              <h6>Web Development Intern – DigitalMinds Agency</h6>
-              <p>Jun 2023 – Dec 2023 &nbsp;|&nbsp; Built 5 landing pages, integrated APIs, automated data tasks with Python scripts.</p>
-            </div>
+          <div class="text-center mt-4">
+            <a href="images/GOKULRAJ RESUME.pdf" download class="btn-primary-custom">
+              <i class="bi bi-download"></i> Download Full Resume (PDF)
+            </a>
           </div>
-
-          <h6 style="color:var(--primary-light); text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; margin-bottom:1rem; margin-top:1.5rem;">Education</h6>
-          <div class="resume-item">
-            <div class="resume-dot"></div>
-            <div>
-              <h6>B.E Computer Science Engineering – VTU</h6>
-              <p>2020 – 2024 &nbsp;|&nbsp; CGPA: 8.6 / 10</p>
-            </div>
-          </div>
-          <div class="resume-item">
-            <div class="resume-dot"></div>
-            <div>
-              <h6>Diploma in Civil Engineering – Govt. Polytechnic</h6>
-              <p>2017 – 2020 &nbsp;|&nbsp; 78%</p>
-            </div>
-          </div>
-
-          <h6 style="color:var(--primary-light); text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; margin-bottom:1rem; margin-top:1.5rem;">Skills</h6>
-          <p style="color:var(--text-secondary); font-size:.88rem;">
-            HTML5 &bull; CSS3 &bull; Bootstrap 5 &bull; JavaScript &bull; MySQL &bull; Python &bull; Git &bull; GitHub
-          </p>
-
-        </div>
-        <div class="text-center mt-4">
-          <a href="images/Alex_Morgan_Resume.pdf" download class="btn-primary-custom">
-            <i class="bi bi-download"></i> Download Full Resume (PDF)
-          </a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      CONTACT SECTION
 ═══════════════════════════════════════════════════════════ -->
-<section id="contact" class="section-padding">
-  <div class="container">
-    <div class="text-center reveal">
-      <p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">08. contact_me</p>
-      <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Have a project in mind or just want to say hello? Drop me a message!</p>
-    </div>
-    <div class="row g-4 mt-2">
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="text-center reveal">
+       <!--<p style="font-family:'Fira Code',monospace; color:var(--accent); font-size:.85rem;">08. contact_me</p>-->
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Have a project in mind or just want to say hello? Drop me a message!</p>
+      </div>
+      <div class="row g-4 mt-2">
 
-      <!-- Contact Info -->
-      <div class="col-lg-4 reveal">
-        <div class="contact-info-card">
-          <h5 class="fw-bold mb-0" style="font-family:'Poppins',sans-serif;">Contact Info</h5>
-          <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1rem;">I typically respond within 24 hours.</p>
-          <div class="contact-item">
-            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
-            <div>
-              <h6>Email</h6>
-              <p>alex@example.com</p>
+        <!-- Contact Info -->
+        <div class="col-lg-4 reveal">
+          <div class="contact-info-card">
+            <h5 class="fw-bold mb-0" style="font-family:'Poppins',sans-serif;">Contact Info</h5>
+            <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1rem;">I typically respond within 24
+              hours.</p>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <h6>Email</h6>
+                <p>lr.gokulraj@gmail.com</p>
+              </div>
             </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
-            <div>
-              <h6>Phone</h6>
-              <p>+91 98765 43210</p>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <h6>Phone</h6>
+                <p>+91 73976 90753</p>
+              </div>
             </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
-            <div>
-              <h6>Location</h6>
-              <p>Bangalore, Karnataka, India</p>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <h6>Location</h6>
+                <p>Chokkanathanputhur, Rajapalayam Taluk, Virudhunagar District, Tamil Nadu, India. Pin code: 626121</p>
+              </div>
             </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
-            <div>
-              <h6>Working Hours</h6>
-              <p>Mon – Sat, 9 AM – 6 PM IST</p>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+              <div>
+                <h6>Working Hours</h6>
+                <p>Mon – Sat, 9 AM – 6 PM IST</p>
+              </div>
             </div>
-          </div>
-          <div class="hero-social mt-3">
-            <a href="https://github.com/"   target="_blank"><i class="bi bi-github"></i></a>
-            <a href="https://linkedin.com/" target="_blank"><i class="bi bi-linkedin"></i></a>
-            <a href="https://twitter.com/"  target="_blank"><i class="bi bi-twitter-x"></i></a>
+            <div class="hero-social mt-3">
+              <a href="https://github.com/" target="_blank"><i class="bi bi-github"></i></a>
+              <a href="https://linkedin.com/" target="_blank"><i class="bi bi-linkedin"></i></a>
+              <a href="https://twitter.com/" target="_blank"><i class="bi bi-twitter-x"></i></a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Contact Form -->
-      <div class="col-lg-8 reveal">
-        <div class="contact-form-card">
-          <h5 class="fw-bold mb-1" style="font-family:'Poppins',sans-serif;">Send A Message</h5>
-          <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.5rem;">
-            All fields are required. Your data is stored securely and never shared.
-          </p>
-          <form id="contactForm" novalidate>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label" for="fullName"><i class="bi bi-person me-1"></i>Full Name</label>
-                <input type="text" class="form-control" id="fullName" name="full_name"
-                       placeholder="John Doe" required minlength="2" maxlength="150" />
+        <!-- Contact Form -->
+        <div class="col-lg-8 reveal">
+          <div class="contact-form-card">
+            <h5 class="fw-bold mb-1" style="font-family:'Poppins',sans-serif;">Send A Message</h5>
+            <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.5rem;">
+              All fields are required. Your data is stored securely and never shared.
+            </p>
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="fullName"><i class="bi bi-person me-1"></i>Full Name</label>
+                  <input type="text" class="form-control" id="fullName" name="full_name" placeholder="John Doe" required
+                    minlength="2" maxlength="150" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="email"><i class="bi bi-envelope me-1"></i>Email Address</label>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="john@example.com"
+                    required maxlength="255" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="subject"><i class="bi bi-chat-left-text me-1"></i>Subject</label>
+                  <input type="text" class="form-control" id="subject" name="subject"
+                    placeholder="Project Inquiry / Job Opportunity / General" required minlength="2" maxlength="255" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="message"><i class="bi bi-pencil me-1"></i>Message</label>
+                  <textarea class="form-control" id="message" name="message" rows="5"
+                    placeholder="Tell me about your project or inquiry…" required minlength="10"
+                    maxlength="5000"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-primary-custom w-100 justify-content-center" id="submitBtn">
+                    <i class="bi bi-send-fill me-2"></i>Send Message
+                  </button>
+                </div>
               </div>
-              <div class="col-md-6">
-                <label class="form-label" for="email"><i class="bi bi-envelope me-1"></i>Email Address</label>
-                <input type="email" class="form-control" id="email" name="email"
-                       placeholder="john@example.com" required maxlength="255" />
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="subject"><i class="bi bi-chat-left-text me-1"></i>Subject</label>
-                <input type="text" class="form-control" id="subject" name="subject"
-                       placeholder="Project Inquiry / Job Opportunity / General" required minlength="2" maxlength="255" />
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="message"><i class="bi bi-pencil me-1"></i>Message</label>
-                <textarea class="form-control" id="message" name="message" rows="5"
-                          placeholder="Tell me about your project or inquiry…" required minlength="10" maxlength="5000"></textarea>
-              </div>
-              <div class="col-12">
-                <button type="submit" class="btn-primary-custom w-100 justify-content-center" id="submitBtn">
-                  <i class="bi bi-send-fill me-2"></i>Send Message
-                </button>
-              </div>
-            </div>
-            <!-- Alert -->
-            <div id="formAlert" class="contact-alert" role="alert"></div>
-          </form>
-          <p style="font-size:.75rem; color:var(--text-muted); margin-top:1rem; margin-bottom:0;">
-            <i class="bi bi-lock-fill me-1"></i>
-            Messages are saved to a MySQL database via the Python backend server.
-            Start it with: <code style="color:var(--accent);">python python/contact.py</code>
-          </p>
+              <!-- Alert -->
+              <div id="formAlert" class="contact-alert" role="alert"></div>
+            </form>
+            <p style="font-size:.75rem; color:var(--text-muted); margin-top:1rem; margin-bottom:0;">
+              <i class="bi bi-lock-fill me-1"></i>
+              Messages are saved to a MySQL database via the Python backend server.
+              Start it with: <code style="color:var(--accent);">python python/contact.py</code>
+            </p>
+          </div>
         </div>
+
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════
      FOOTER
 ═══════════════════════════════════════════════════════════ -->
-<footer id="footer">
-  <div class="container">
-    <div class="row gy-4">
-      <!-- Brand -->
-      <div class="col-lg-4">
-        <div class="footer-brand-name">Alex Morgan</div>
-        <p class="footer-tagline">Full Stack Developer crafting pixel-perfect web experiences with passion.</p>
-        <div class="footer-social mt-3">
-          <a href="https://github.com/"   target="_blank" title="GitHub">  <i class="bi bi-github"></i></a>
-          <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="https://twitter.com/"  target="_blank" title="Twitter"> <i class="bi bi-twitter-x"></i></a>
-          <a href="mailto:alex@example.com" title="Email"><i class="bi bi-envelope-fill"></i></a>
+  <footer id="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Brand -->
+        <div class="col-lg-4">
+          <div class="footer-brand-name">Gokulraj L</div>
+          <p class="footer-tagline">Full Stack Developer crafting pixel-perfect web experiences with passion.</p>
+          <div class="footer-social mt-3">
+            <a href="https://github.com/" target="_blank" title="GitHub"> <i class="bi bi-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://twitter.com/" target="_blank" title="Twitter"> <i class="bi bi-twitter-x"></i></a>
+            <a href="mailto:alex@example.com" title="Email"><i class="bi bi-envelope-fill"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- More Links -->
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">Explore</h6>
+          <ul class="footer-links">
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#resume">Resume</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-lg-4">
+          <h6 class="footer-heading">Get In Touch</h6>
+          <ul class="footer-links">
+            <li><i class="bi bi-envelope me-2" style="color:var(--primary);"></i>lr.gokulraj@gmail.com</li>
+            <li><i class="bi bi-telephone me-2" style="color:var(--primary);"></i>+91 73976 90753</li>
+            <li><i class="bi bi-geo-alt me-2" style="color:var(--primary);"></i>Chokkanathanputhur, Rajapalayam Taluk, Virudhunagar District, Tamil Nadu, India. Pin code: 626121</li>
+          </ul>
         </div>
       </div>
 
-      <!-- Quick Links -->
-      <div class="col-6 col-lg-2">
-        <h6 class="footer-heading">Quick Links</h6>
-        <ul class="footer-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- More Links -->
-      <div class="col-6 col-lg-2">
-        <h6 class="footer-heading">Explore</h6>
-        <ul class="footer-links">
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#resume">Resume</a></li>
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div class="col-lg-4">
-        <h6 class="footer-heading">Get In Touch</h6>
-        <ul class="footer-links">
-          <li><i class="bi bi-envelope me-2" style="color:var(--primary);"></i>alex@example.com</li>
-          <li><i class="bi bi-telephone me-2" style="color:var(--primary);"></i>+91 98765 43210</li>
-          <li><i class="bi bi-geo-alt me-2" style="color:var(--primary);"></i>Bangalore, India</li>
-        </ul>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="mb-0">
+          &copy; 2026 <strong style="color:var(--primary-light);">Gokulraj L</strong>. All rights reserved.
+        </p>
+        <p class="mb-0">
+          Built with <i class="bi bi-heart-fill" style="color:var(--secondary);"></i>
+          using HTML5, CSS3, Bootstrap 5, JavaScript &amp; Python
+        </p>
       </div>
     </div>
+  </footer>
 
-    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <p class="mb-0">
-        &copy; 2026 <strong style="color:var(--primary-light);">Alex Morgan</strong>. All rights reserved.
-      </p>
-      <p class="mb-0">
-        Built with <i class="bi bi-heart-fill" style="color:var(--secondary);"></i>
-        using HTML5, CSS3, Bootstrap 5 &amp; Python
-      </p>
-    </div>
-  </div>
-</footer>
+  <!-- Back to Top -->
+  <button id="scrollTopBtn" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
-<!-- Back to Top -->
-<button id="scrollTopBtn" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-
-<!-- Bootstrap 5 JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Custom JS -->
-<script src="js/script.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
 </body>
+
 </html>
