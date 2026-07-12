@@ -423,18 +423,33 @@ function initSkillDeck() {
     let revealed = false;
 
     // ── Position config per offset from active ──
-    const POS = [
+   /* const POS = [
         { tx: 0, tz: 0, ry: 0, scale: 1, opacity: 1, zi: 6 },   // center
         { tx: 195, tz: -55, ry: -20, scale: 0.88, opacity: 0.82, zi: 5 },  // ±1
         { tx: 320, tz: -110, ry: -35, scale: 0.76, opacity: 0.6, zi: 4 },  // ±2
+    ];*/
+    const isMobile = window.innerWidth <= 768;
+
+    const POS = isMobile
+    ? [
+        { tx: 0, tz: 0, ry: 0, scale: 1, opacity: 1, zi: 6 },
+        { tx: 90, tz: -25, ry: -12, scale: 0.90, opacity: 0.85, zi: 5 },
+        { tx: 150, tz: -45, ry: -18, scale: 0.80, opacity: 0.60, zi: 4 },
+    ]
+    : [
+        { tx: 0, tz: 0, ry: 0, scale: 1, opacity: 1, zi: 6 },
+        { tx: 195, tz: -55, ry: -20, scale: 0.88, opacity: 0.82, zi: 5 },
+        { tx: 320, tz: -110, ry: -35, scale: 0.76, opacity: 0.60, zi: 4 },
     ];
 
     function getTransform(offset) {
+        const limit = isMobile ? 220 : 480;
         const abs = Math.abs(offset);
         const sign = offset < 0 ? -1 : (offset > 0 ? 1 : 0);
         if (abs >= POS.length) {
             return {
-                transform: `translateX(${sign * 480}px) translateZ(-200px) rotateY(${sign * -48}deg) scale(0.55)`,
+                //transform: `translateX(${sign * 480}px) translateZ(-200px) rotateY(${sign * -48}deg) scale(0.55)`,
+                transform: `translateX(${sign * limit}px) translateZ(-200px) rotateY(${sign * -48}deg) scale(0.55)`,
                 opacity: 0,
                 zIndex: 0,
                 pointerEvents: "none",

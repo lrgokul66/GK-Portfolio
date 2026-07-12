@@ -1882,16 +1882,19 @@ body {
 
 /* ── 3D Fan Deck ─────────────────────────────────────────────── */
 .skill-deck-scene {
-    perspective: 900px;
+    perspective: 1200px;
     perspective-origin: 50% 60%;
     width: 100%;
     padding-top: 1.5rem;
+    overflow: hidden;
 }
 
 .skill-deck {
     position: relative;
     height: 220px;
     display: flex;
+    width: 100%;
+    overflow: hidden;
     align-items: center;
     justify-content: center;
 }
@@ -1912,6 +1915,16 @@ body {
     transform-style: preserve-3d;
     will-change: transform, opacity;
     user-select: none;
+}
+
+@media (max-width:768px){
+
+.skill-deck-card{
+
+width:170px;
+
+}
+
 }
 
 .skill-deck-card.deck-active {
@@ -2086,6 +2099,12 @@ body {
     transform: rotate(var(--tilt, 0deg));
     position: relative;
     overflow: hidden;
+}
+
+@media(max-width:768px){
+.soft-skill-card-modern{
+flex:0 0 220px;
+}
 }
 
 .soft-skill-card-modern:hover {
@@ -2296,4 +2315,9 @@ html[data-theme="light"] .skill-deck-card {
 html[data-theme="light"] .skill-deck-card.deck-active {
     border-color: var(--primary) !important;
     box-shadow: 0 10px 30px rgba(108, 99, 255, 0.08) !important;
+}
+
+html, body{
+overflow-x:hidden;
+max-width:100%;
 }
