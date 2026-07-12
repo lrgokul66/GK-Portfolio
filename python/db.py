@@ -15,7 +15,7 @@ DB_CONFIG = {
     "host":     "localhost",   # MySQL server host (XAMPP default)
     "port":     3306,          # MySQL server port
     "user":     "root",        # MySQL username (XAMPP default)
-    "password": "",            # MySQL password  (XAMPP default is empty)
+    "password": "Gokul@1999",  # MySQL password
     "database": "portfolio_db" # Database name
 }
 

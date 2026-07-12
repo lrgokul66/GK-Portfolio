@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Message #{{ msg.id }} – Admin Panel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0D0E1A;
+            --sidebar: #0F1124;
+            --card: #14162A;
+            --border: rgba(108, 99, 255, .18);
+            --primary: #6C63FF;
+            --accent: #43E6B5;
+            --danger: #FF6584;
+            --warning: #FFD166;
+            --text: #E8EAFF;
+            --muted: #9395B4;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ── Sidebar ────────────────────────────────────── */
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            padding: 1.5rem 1.4rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6C63FF, #FF6584);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: .95rem;
+            line-height: 1.2;
+        }
+
+        .brand-name span {
+            display: block;
+            font-size: .7rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .65rem 1.4rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .88rem;
+            font-weight: 500;
+            transition: background .2s, color .2s;
+            position: relative;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(108, 99, 255, .12);
+            color: var(--text);
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .nav-item i {
+            font-size: 1.05rem;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.4rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            background: rgba(255, 101, 132, .08);
+            border: 1px solid rgba(255, 101, 132, .25);
+            color: var(--danger);
+            border-radius: 8px;
+            padding: .55rem 1rem;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+            width: 100%;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 101, 132, .18);
+        }
+
+        /* ── Main ────────────────────────────────────────── */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: var(--sidebar);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            background: rgba(108, 99, 255, .12);
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            padding: .35rem .9rem;
+            font-size: .82rem;
+        }
+
+        .admin-badge i {
+            color: var(--primary);
+        }
+
+        .content {
+            padding: 2rem;
+            flex: 1;
+            max-width: 860px;
+        }
+
+        /* ── Breadcrumb ──────────────────────────────────── */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb i {
+            font-size: .7rem;
+        }
+
+        /* ── Detail Card ─────────────────────────────────── */
+        .detail-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .detail-header {
+            padding: 1.5rem 1.8rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .detail-subject {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .28rem .7rem;
+            border-radius: 99px;
+            font-size: .72rem;
+            font-weight: 700;
+        }
+
+        .badge-unread {
+            background: rgba(255, 209, 102, .15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 209, 102, .3);
+        }
+
+        .badge-read {
+            background: rgba(67, 230, 181, .1);
+            color: var(--accent);
+            border: 1px solid rgba(67, 230, 181, .25);
+        }
+
+        /* ── Meta grid ───────────────────────────────────── */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            padding: 1.5rem 1.8rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .meta-item label {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--muted);
+            font-weight: 700;
+            display: block;
+            margin-bottom: .3rem;
+        }
+
+        .meta-item .meta-value {
+            font-size: .92rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .meta-item a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .meta-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Message body ────────────────────────────────── */
+        .message-body {
+            padding: 1.5rem 1.8rem;
+        }
+
+        .message-body label {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--muted);
+            font-weight: 700;
+            display: block;
+            margin-bottom: .8rem;
+        }
+
+        .message-text {
+            background: rgba(108, 99, 255, .05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1.4rem;
+            font-size: .92rem;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            color: var(--text);
+            word-break: break-word;
+        }
+
+        /* ── Action bar ──────────────────────────────────── */
+        .action-bar {
+            padding: 1.2rem 1.8rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            padding: .6rem 1.2rem;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .btn-back:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-unread {
+            background: rgba(255, 209, 102, .12);
+            color: var(--warning);
+            border: 1px solid rgba(255, 209, 102, .3);
+        }
+
+        .btn-unread:hover {
+            background: rgba(255, 209, 102, .22);
+        }
+
+        .btn-copy {
+            background: rgba(58, 199, 255, .10);
+            color: #3AC7FF;
+            border: 1px solid rgba(58, 199, 255, .3);
+        }
+
+        .btn-copy:hover {
+            background: rgba(58, 199, 255, .2);
+        }
+
+        .btn-delete {
+            background: rgba(255, 101, 132, .1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 101, 132, .3);
+            margin-left: auto;
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 101, 132, .22);
+        }
+
+        /* ── Toast ───────────────────────────────────────── */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+
+        .toast {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: .75rem 1.2rem;
+            font-size: .85rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            animation: slideIn .3s ease;
+            min-width: 240px;
+        }
+
+        .toast-success {
+            border-left: 3px solid var(--accent);
+        }
+
+        .toast-error {
+            border-left: 3px solid var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                padding: .5rem;
+            }
+
+            .nav-item {
+                flex-direction: column;
+                font-size: .7rem;
+                gap: .3rem;
+                padding: .5rem .6rem;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .btn-delete {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Sidebar ─────────────────────────────────── -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="bi bi-shield-lock-fill"></i></div>
+            <div class="brand-name">Admin Panel <span>Portfolio Manager</span></div>
+        </div>
+        <div class="sidebar-nav">
+            <a class="nav-item" href="/admin/dashboard"><i class="bi bi-grid-fill"></i> Dashboard</a>
+            <a class="nav-item active" href="/admin/messages"><i class="bi bi-envelope-fill"></i> Messages</a>
+        </div>
+        <div class="sidebar-footer">
+            <a class="logout-btn" href="/admin/logout"><i class="bi bi-box-arrow-left"></i> Sign Out</a>
+        </div>
+    </nav>
+
+    <!-- ── Main ────────────────────────────────────── -->
+    <div class="main">
+        <div class="topbar">
+            <h1><i class="bi bi-envelope-open-fill me-2" style="color:var(--primary)"></i>Message Detail</h1>
+            <div class="admin-badge"><i class="bi bi-person-circle"></i> {{ admin_user | e }}</div>
+        </div>
+        <div class="content">
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="/admin/dashboard"><i class="bi bi-house-fill"></i> Dashboard</a>
+                <i class="bi bi-chevron-right"></i>
+                <a href="/admin/messages">Messages</a>
+                <i class="bi bi-chevron-right"></i>
+                <span style="color:var(--text)">#{{ msg.id }}</span>
+            </div>
+
+            <div class="detail-card">
+                <!-- Header: subject + status -->
+                <div class="detail-header">
+                    <div class="detail-subject">{{ msg.subject | e }}</div>
+                    <span class="badge badge-{{ msg.status }}" id="statusBadge">
+                        <i
+                            class="bi {{ 'bi-envelope-fill' if msg.status == 'unread' else 'bi-envelope-open-fill' }}"></i>
+                        {{ msg.status | capitalize }}
+                    </span>
+                </div>
+
+                <!-- Meta: name, email, date -->
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <label><i class="bi bi-person-fill me-1"></i> Full Name</label>
+                        <div class="meta-value">{{ msg.full_name | e }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <label><i class="bi bi-envelope me-1"></i> Email Address</label>
+                        <div class="meta-value">
+                            <a href="mailto:{{ msg.email | e }}">{{ msg.email | e }}</a>
+                            <button onclick="copyEmail('{{ msg.email | e }}')" title="Copy"
+                                style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:.85rem">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <label><i class="bi bi-clock me-1"></i> Submitted At</label>
+                        <div class="meta-value">
+                            {{ msg.submitted_at.strftime('%d %B %Y, %I:%M %p') if msg.submitted_at else '–' }}
+                        </div>
+                    </div>
+                    {% if msg.updated_at %}
+                    <div class="meta-item">
+                        <label><i class="bi bi-arrow-repeat me-1"></i> Last Updated</label>
+                        <div class="meta-value">{{ msg.updated_at.strftime('%d %B %Y, %I:%M %p') }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Full message body -->
+                <div class="message-body">
+                    <label><i class="bi bi-chat-text me-1"></i> Message</label>
+                    <div class="message-text">{{ msg.message | e }}</div>
+                </div>
+
+                <!-- Action bar -->
+                <div class="action-bar">
+                    <a href="/admin/messages" class="btn btn-back"><i class="bi bi-arrow-left"></i> Back</a>
+                    <button class="btn btn-unread" id="markUnreadBtn" onclick="markUnread({{ msg.id }})">
+                        <i class="bi bi-envelope-fill"></i> Mark as Unread
+                    </button>
+                    <button class="btn btn-copy" onclick="copyEmail('{{ msg.email | e }}')">
+                        <i class="bi bi-clipboard-fill"></i> Copy Email
+                    </button>
+                    <button class="btn btn-delete" onclick="deleteMsg({{ msg.id }})">
+                        <i class="bi bi-trash-fill"></i> Delete
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        function showToast(msg, type = 'success') {
+            const t = document.createElement('div');
+            t.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-x-circle-fill';
+            const col = type === 'success' ? 'var(--accent)' : 'var(--danger)';
+            t.innerHTML = `<i class="bi ${icon}" style="color:${col}"></i> ${msg}`;
+            document.getElementById('toastContainer').appendChild(t);
+            setTimeout(() => t.remove(), 3200);
+        }
+
+        async function markUnread(id) {
+            const res = await fetch(`/admin/messages/${id}/mark-unread`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Marked as unread.');
+                const badge = document.getElementById('statusBadge');
+                badge.className = 'badge badge-unread';
+                badge.innerHTML = '<i class="bi bi-envelope-fill"></i> Unread';
+            } else {
+                showToast('Failed to update.', 'error');
+            }
+        }
+
+        async function deleteMsg(id) {
+            if (!confirm('Permanently delete this message?')) return;
+            const res = await fetch(`/admin/messages/${id}/delete`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Deleted. Redirecting…');
+                setTimeout(() => { window.location.href = '/admin/messages'; }, 1200);
+            } else {
+                showToast('Failed to delete.', 'error');
+            }
+        }
+
+        function copyEmail(email) {
+            navigator.clipboard.writeText(email).then(() => showToast(`Copied: ${email}`));
+        }
+    </script>
+</body>
+
+</html>
